@@ -1,5 +1,5 @@
-name: RawlineMobile CI
-run-name: RawlineMobile CI
+name: HappMimic CI
+run-name: HappMimic CI
 on:
   push:
     branches:
@@ -51,19 +51,19 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
-          name: RawlineMobile-debug
+          name: HappMimic-debug
           path: app/build/outputs/apk/oss/debug/*.apk
           if-no-files-found: error
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: RawlineMobile-test-reports
+          name: HappMimic-test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
       - name: Upload regression test APK
         uses: actions/upload-artifact@v7
         with:
-          name: RawlineMobile-security-tests
+          name: HappMimic-security-tests
           path: app/build/outputs/apk/androidTest/oss/debug/*.apk
           if-no-files-found: error

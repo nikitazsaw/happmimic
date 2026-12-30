@@ -26,7 +26,7 @@ object RelayImportDefaults {
 
     val protocols = listOf(
         Protocol("qwdtt", "qWDTT", listOf(
-            Field("prefer_teams", "Вход", teams, false, listOf("prefer_max")),
+            Field("prefer_teams", "Вход", teams, true, listOf("prefer_max")),
             Field("mode", "Режим туннеля", listOf(Option("wg", "WG"), Option("raw", "RAW")), "wg"),
             Field("turn_tcp", "Транспорт TURN", listOf(Option(false, "UDP"), Option(true, "TCP")), true, listOf("turn_transport")),
             Field("captcha_mode", "Обработка капчи", captcha, "auto"),
@@ -37,7 +37,7 @@ object RelayImportDefaults {
             Field("workers", "Потоки", numbers(9, 18, 27, 36, 45, 54), 9, listOf("workersPerHash"), "С одним хешем или VK Teams — не больше 27"),
         )),
         Protocol("wdttplus", "TARVIS (WDTT Plus)", listOf(
-            Field("prefer_teams", "Вход", teams, false, listOf("prefer_max")),
+            Field("prefer_teams", "Вход", teams, true, listOf("prefer_max")),
             Field("engine", "Движок", listOf(Option("qwdtt", "qWDTT"), Option("wdttplus", "TARVIS (WDTT Plus)")), "qwdtt",
                 hint = "Для ссылок wdtt:// старого формата"),
             Field("mode", "Режим qWDTT", listOf(Option("wg", "WG"), Option("raw", "RAW")), "wg", hint = "Когда профиль работает на движке qWDTT"),
@@ -49,14 +49,14 @@ object RelayImportDefaults {
             Field("workers", "Потоки", numbers(9, 18, 27, 36, 54, 72, 108), 18, hint = "Предел сервера действует всегда"),
         )),
         Protocol("mrtt", "MRTT", listOf(
-            Field("provider", "Вход", listOf(Option("vk", "Аккаунт VK"), Option("max", "Аккаунт MAX"), Option("teams", "VK Teams (без аккаунта)")), "vk",
+            Field("provider", "Вход", listOf(Option("vk", "Аккаунт VK"), Option("max", "Аккаунт MAX"), Option("teams", "VK Teams (без аккаунта)")), "teams",
                 listOf("transport", "binding"), "Если ссылка не называет сервис и не несёт привязку"),
             Field("turn_transport", "Транспорт TURN", listOf(Option("udp", "UDP"), Option("tcp", "TCP")), "udp"),
             Field("srtp_mode", "Режим SRTP", srtp, "auto"),
             Field("workers", "Потоки", numbers(3, 6, 9, 12, 18, 24, 36, 50, 100), 9),
         )),
         Protocol("csqtt", "CSQTT", listOf(
-            Field("prefer_teams", "Вход", teams, false, listOf("prefer_max")),
+            Field("prefer_teams", "Вход", teams, true, listOf("prefer_max")),
             Field("turn_transport", "Транспорт TURN", listOf(Option("udp", "UDP"), Option("tcp_tls", "TCP/TLS")), "udp", listOf("turn_tcp")),
             Field("srtp_mode", "Режим SRTP", srtp, "auto"),
             Field("obfs", "Обфускация", listOf(Option("unified", "Аудио + видео"), Option("audio", "Аудио"), Option("video", "Видео")), "unified"),

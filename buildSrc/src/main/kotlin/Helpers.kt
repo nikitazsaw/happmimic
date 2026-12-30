@@ -202,7 +202,7 @@ fun Project.setupApp() {
             val variant = this
             outputs.all {
                 this as BaseVariantOutputImpl
-                outputFileName = "RawlineMobile-${variant.versionName}" + outputFileName.removePrefix(project.name)
+                outputFileName = "HappMimic-${variant.versionName}" + outputFileName.removePrefix(project.name)
                     .replace("-release", "")
                     .replace("-oss", "")
             }

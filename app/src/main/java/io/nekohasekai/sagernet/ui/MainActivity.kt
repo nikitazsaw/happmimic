@@ -76,6 +76,8 @@ class MainActivity : ThemedActivity(),
     companion object {
         /** Texts to import (the QR scanner): URLs and deep links one by one, the rest as one import. */
         const val EXTRA_IMPORT_TEXTS = "importTexts"
+        /** Opens one legacy HappMimic screen from the new HappMimic UI: account_lab, logs, diagnostics, settings, profiles, stats. */
+        const val EXTRA_OPEN_SCREEN = "openScreen"
     }
 
     lateinit var binding: LayoutMainBinding
@@ -246,7 +248,10 @@ class MainActivity : ThemedActivity(),
         OpenConnectAuthDialog(this).start()
         DataStore.configurationStore.registerChangeListener(this)
 
-        if (savedInstanceState == null) intent?.let(::handleImportIntent)
+        if (savedInstanceState == null) {
+            intent?.let(::handleImportIntent)
+            handleOpenScreen(intent)
+        }
         SubscriptionReportDialog.observe(this)
         SubscriptionStartup.run(this)
 
@@ -333,7 +338,9 @@ class MainActivity : ThemedActivity(),
             return
         }
 
+        setIntent(intent)
         handleImportIntent(intent)
+        handleOpenScreen(intent)
     }
 
     /** VIEW links and files, SEND streams and texts, and the texts of the QR scanner ([EXTRA_IMPORT_TEXTS]). */
@@ -360,10 +367,30 @@ class MainActivity : ThemedActivity(),
      * Files go to the backup restore or the text import; subscription links show the Groups screen and ask; route and
      * other rawline:// commands follow the desktop's deep links; profile links are confirmed before the import.
      */
+    private fun handleOpenScreen(intent: Intent?) {
+        when (intent?.getStringExtra(EXTRA_OPEN_SCREEN)) {
+            "account_lab" -> displayFragment(SettingsFragment.forScreen("app.rawline.mobile.ui.AccountLabFragment", "Аккаунты TURN"))
+            "logs" -> displayFragment(LogcatFragment())
+            "diagnostics" -> displayFragment(SettingsFragment.forScreen("io.nekohasekai.sagernet.ui.settings.DiagnosticsFragment", "Диагностика"))
+            "settings" -> displayFragment(SettingsFragment())
+            "profiles" -> displayFragment(GroupFragment())
+            "stats" -> displayFragment(DashboardFragment())
+        }
+    }
+
     private fun openLink(uri: Uri) {
         val scheme = uri.scheme?.lowercase()
         if (scheme == "content" || scheme == "file") return openFile(uri)
         val link = uri.toString()
+        if (scheme == "happmimic") {
+            if (uri.host.equals("connect", ignoreCase = true)) {
+                if (!DataStore.serviceState.canStop) toggleService()
+                return
+            }
+            val target = uri.getQueryParameter("url") ?: uri.getQueryParameter("link") ?: link
+            SubscribeFlows.importText(this, target)
+            return
+        }
         if (SubscribeFlows.subscribeLink(link) != null) displayFragmentWithId(homeId)
         if (scheme == "mrttsub" || scheme == "happ" || scheme == "incy" || scheme == "http" || scheme == "https" || scheme == "clash" || (scheme == "rawline" || scheme == "throne") && !uri.host.equals("add", ignoreCase = true)) {
             SubscribeFlows.importText(this, link)

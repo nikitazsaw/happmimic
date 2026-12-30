@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HappMimic" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/hm_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/hm_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="colorAccent">@color/hm_accent</item>
+        <item name="colorPrimary">@color/hm_accent</item>
+        <item name="colorPrimaryDark">@color/hm_bg</item>
+        <item name="android:textColorPrimary">#EAF5EC</item>
+        <item name="android:textColorSecondary">#8FA99A</item>
+    </style>
+</resources>

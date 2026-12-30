@@ -88,6 +88,17 @@
             android:configChanges="uiMode" />
 
         <activity
+            android:name="app.rawline.mobile.happmimic.HappMimicActivity"
+            android:configChanges="uiMode"
+            android:exported="true"
+            android:theme="@style/Theme.HappMimic" />
+        <activity
+            android:name="app.rawline.mobile.happmimic.HappProfileConfigActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:theme="@style/Theme.HappMimic"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name="app.rawline.mobile.ui.MainActivity"
             android:configChanges="uiMode"
             android:exported="true"
@@ -217,6 +228,7 @@
                 <data android:scheme="csqtt" />
                 <data android:scheme="mrttsub" />
                 <data android:scheme="sstp" />
+                <data android:scheme="happmimic" />
                 <data android:scheme="json" />
             </intent-filter>
         </activity>
@@ -329,7 +341,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity="app.rawline.mobile.ui.MainActivity">
+            android:targetActivity="app.rawline.mobile.happmimic.HappMimicActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -341,7 +353,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity="app.rawline.mobile.ui.MainActivity">
+            android:targetActivity="app.rawline.mobile.happmimic.HappMimicActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hm_bg">#06110B</color>
+    <color name="hm_surface">#0E1D15</color>
+    <color name="hm_accent">#B7F34A</color>
+    <color name="hm_launcher_bg">#07140D</color>
+</resources>
