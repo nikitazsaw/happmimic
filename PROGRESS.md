@@ -9,6 +9,7 @@
 - Репозиторий: `HappMimic/` (форк `https://github.com/ttrroyy/RawlineMobile`, ветка `dev`).
 - Рабочая ветка: `feature/happmimic-development`.
 - Базовый коммит `dev`: `4874e5f6` (`Render exit IP (with flag) and speedtest throughput directly on home server cards`).
+- Коммит диагностики: `dcf73cc6` (`chore: initialize HappMimic workspace and record diagnostics`).
 - Исходный код приложения пока не менялся.
 
 ## Диагностика окружения
@@ -32,7 +33,8 @@
 | Rust | toolchain 1.94.1 в `~/.rustup/toolchains/stable-x86_64-pc-windows-msvc`, `cargo`/`rustc` не в PATH, `rustup` отсутствует; скрипт CSQTT 2.6 требует Rust 1.97.1 |
 | Python | 3.11.9 |
 | Доп. инструменты | CMake, Ninja, pkg-config отсутствуют; Perl есть |
-| WSL2 | `wsl.exe` присутствует, но `wsl --list --quiet` зависает; установленный дистрибутив не обнаружен |
+| WSL2 | `wsl.exe` присутствует, но `wsl --list --quiet` зависает; установленный дистрибутив не обнаружен; проверка optional features требует прав администратора; Docker отсутствует |
+| MSVC / VS Build Tools | не найдены; в Rust toolchain 1.94.1 отсутствует линкер, поэтому host-сборка Rust на Windows сейчас невозможна |
 | Эмулятор | WHPX доступен; system image `android-36;default;x86_64` установлен; AVD пока нет; подключённых устройств нет |
 | HappMimic | папка создана клонированием RawlineMobile `dev`; исходники чистые, ветка `feature/happmimic-development` |
 
@@ -78,7 +80,8 @@
 
 ## Нерешённые проблемы
 
-- Нет разрешения пользователя на установку недостающих компонентов SDK/NDK/Rust и загрузку зависимостей сборки.
+- Нет разрешения пользователя на установку недостающих компонентов SDK/NDK/Rust/WSL2 и загрузку зависимостей сборки.
+- Официальная сборка RawlineMobile идёт на Ubuntu: скрипты используют Linux-путь NDK (`linux-x86_64`) и Linux-пакеты (`gcc-multilib`, CMake, Ninja, pkg-config). Windows-native путь не поддерживается CI и требует обходов; надёжный вариант — WSL2 Ubuntu.
 - Не проверена работоспособность `gomobile bind` на Windows; при невозможности потребуется WSL2 Ubuntu или Linux-среда.
 
 ## Следующий шаг
@@ -87,4 +90,4 @@
 
 ## Последний commit hash
 
-`4874e5f6` (базовый `dev`); коммит с диагностикой будет добавлен следующим.
+`dcf73cc6` (`chore: initialize HappMimic workspace and record diagnostics`); базовый `dev` — `4874e5f6`.
