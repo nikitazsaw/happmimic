@@ -32,6 +32,20 @@ object HappProtocols {
 
     fun byId(id: String?): HappProtocol = all.firstOrNull { it.id == id } ?: all.first()
 
+    fun matching(outbound: Outbound?): HappProtocol? = when {
+        outbound == null -> null
+        outbound is Csqtt -> byId("csqtt")
+        outbound is Mrtt -> byId("mrtt")
+        outbound is DnsTunnel && outbound.type == "soar" -> byId("soar")
+        outbound is WdttPlus -> byId("wdtt")
+        outbound is Qwdtt && outbound.type == "wdtt" -> byId("wdtt")
+        outbound is Qwdtt -> byId("qwdtt")
+        else -> null
+    }
+
+    fun configurable(outbound: Outbound?): Boolean =
+        outbound is Qwdtt || outbound is WdttPlus || outbound is Csqtt || outbound is Mrtt
+
     fun matches(protocolId: String, outbound: Outbound): Boolean {
         return when (protocolId) {
             "wdtt" -> outbound is WdttPlus || (outbound is Qwdtt && outbound.type == "wdtt")

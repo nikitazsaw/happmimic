@@ -24,15 +24,20 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import app.rawline.mobile.SagerNet
 import app.rawline.mobile.aidl.ISagerNetService
+import app.rawline.mobile.aidl.SpeedDisplayData
 import app.rawline.mobile.bg.BaseService
 import app.rawline.mobile.bg.SagerConnection
 import app.rawline.mobile.database.DataStore
 import app.rawline.mobile.database.GroupRepo
 import app.rawline.mobile.database.ProfileManager
+import app.rawline.mobile.database.ProxyGroup
 import app.rawline.mobile.database.ProxyEntity
+import app.rawline.mobile.database.SagerDatabase
 import app.rawline.mobile.ui.MainActivity
 import app.rawline.mobile.ui.SubscribeFlows
 import app.rawline.mobile.ui.VpnRequestActivity
@@ -58,6 +63,9 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
     private var serviceState: BaseService.State = BaseService.State.Idle
     private var summaryProfileName: String? = null
     private var summaryProfileId: Long = 0L
+    private var speed: SpeedDisplayData? = null
+    private var lastStateMessage: String? = null
+    private var serverRows: List<ServerRow> = emptyList()
 
     private val connection = SagerConnection(SagerConnection.CONNECTION_ID_MAIN_ACTIVITY_FOREGROUND, true)
     private val connect = registerForActivityResult(VpnRequestActivity.StartService()) { denied ->
@@ -84,6 +92,11 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
         bottomBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         rootView.addView(bottomBar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         setContentView(rootView)
+        ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(0, bars.top, 0, bars.bottom)
+            insets
+        }
         connection.connect(this, this)
         refresh()
         loadSummary()
@@ -111,8 +124,19 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
         super.onDestroy()
     }
 
+    override fun cbSpeedUpdate(stats: SpeedDisplayData) {
+        speed = stats
+        if (tab == "home" && ::contentHost.isInitialized) refresh()
+    }
+
+    override fun cbSelectorUpdate(id: Long) {
+        summaryProfileId = id
+        if (::contentHost.isInitialized) refresh()
+    }
+
     override fun stateChanged(state: BaseService.State, profileName: String?, msg: String?) {
         serviceState = state
+        lastStateMessage = if (state == BaseService.State.Stopped && !msg.isNullOrBlank()) msg else null
         if (!profileName.isNullOrBlank()) summaryProfileName = profileName
         if (::contentHost.isInitialized) refresh()
     }
@@ -256,66 +280,189 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
 
     // ------------------------------------------------------------------------------------------------ home
 
+    class ServerRow(val group: ProxyGroup, val profile: ProxyEntity)
+
     private fun renderHome(column: LinearLayout) {
-        addHeader(column, "HappMimic", "VPN-клиент · ${p.label}")
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val brand = HappTheme.text(this, "HappMimic", if (compact()) 20f else 23f, p.text, true)
+        top.addView(brand, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        top.addView(topIcon("＋") { showAddMenu() })
+        top.addView(topIcon("⚙") { openLegacy("settings") })
+        column.addView(top)
 
-        val conn = addCard(column, 0)
-        val stateRow = row()
-        val dot = View(this).apply {
-            background = HappTheme.rounded(this@HappMimicActivity, when {
-                serviceState == BaseService.State.Connected -> p.success
-                serviceState == BaseService.State.Connecting || serviceState == BaseService.State.Stopping -> p.warning
-                else -> p.muted
-            }, 8)
-        }
-        stateRow.addView(dot, LinearLayout.LayoutParams(dp(10), dp(10)).apply { rightMargin = dp(8) })
         val stateText = when (serviceState) {
-            BaseService.State.Connected -> "Подключено"
-            BaseService.State.Connecting -> "Подключение…"
-            BaseService.State.Stopping -> "Отключение…"
-            BaseService.State.Stopped -> "Остановлено"
-            else -> "Не подключено"
+            BaseService.State.Connected -> "ПОДКЛЮЧЕН"
+            BaseService.State.Connecting -> "ПОДКЛЮЧЕНИЕ…"
+            BaseService.State.Stopping -> "ОТКЛЮЧЕНИЕ…"
+            BaseService.State.Stopped -> "ОСТАНОВЛЕН"
+            else -> "НЕ ПОДКЛЮЧЁН"
         }
-        stateRow.addView(HappTheme.text(this, stateText, if (compact()) 17f else 19f, p.text, true))
-        conn.addView(stateRow)
-        val activeName = summaryProfileName ?: if (summaryProfileId != 0L) "Профиль #$summaryProfileId" else "Профиль не выбран"
-        val profileLine = HappTheme.text(this, activeName, if (compact()) 12.5f else 13.5f, p.muted)
-        profileLine.setPadding(0, dp(5), 0, dp(12))
-        conn.addView(profileLine)
-        val canStop = serviceState.canStop
-        conn.addView(actionButton(if (canStop) "Отключить" else "Подключить", primary = true) {
-            if (serviceState.canStop) {
-                SagerNet.stopService()
-            } else {
-                try {
-                    connect.launch(null)
-                } catch (_: Exception) {
-                    VpnRequestActivity.showConsentUnavailable(this)
-                }
-            }
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-
-        val protocol = HappProtocols.byId(HappTheme.selectedProtocol(this))
-        val protoCard = addCard(column)
-        protoCard.addView(HappTheme.text(this, "ВЫБРАННЫЙ ПРОТОКОЛ", 10.5f, p.muted, true))
-        val protoTitle = HappTheme.text(this, protocol.title, if (compact()) 17f else 19f, p.text, true)
-        protoTitle.setPadding(0, dp(5), 0, 0)
-        protoCard.addView(protoTitle)
-        protoCard.addView(HappTheme.text(this, "${protocol.transport} · ${protocol.description}", if (compact()) 12f else 13f, p.accent))
-        protoCard.setClickable(true)
-        protoCard.setOnClickListener { tab = "protocols"; subScreen = null; refresh() }
-
-        val quick = row()
-        quick.addView(actionButton("Профили") { tab = "profiles"; subScreen = null; refresh() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        quick.addView(Space(this), LinearLayout.LayoutParams(dp(8), 1))
-        quick.addView(actionButton("Протоколы") { tab = "protocols"; subScreen = null; refresh() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        column.addView(quick, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
-
-        val note = addCard(column)
-        note.addView(HappTheme.text(this, "Возможности HappMimic", 14.5f, p.text, true))
-        note.addView(HappTheme.text(this, "Подписки, импорт из буфера/URL/QR, аккаунты TURN, маршрутизация, журналы и расширенные настройки доступны в разделе «Ещё».", if (compact()) 12f else 13f, p.muted).apply {
-            setPadding(0, dp(5), 0, 0)
+        val connected = serviceState.connected
+        val stateView = HappTheme.text(this, stateText, if (compact()) 15f else 16.5f, if (connected) p.success else p.muted, true)
+        stateView.setPadding(dp(2), dp(if (compact()) 8 else 12), dp(2), 0)
+        column.addView(stateView)
+        val message = lastStateMessage
+        val activeName = when {
+            message != null -> "Ошибка: $message"
+            summaryProfileName != null -> summaryProfileName!!
+            summaryProfileId != 0L -> "Профиль #$summaryProfileId"
+            else -> "Профиль не выбран"
+        }
+        column.addView(HappTheme.text(this, activeName, if (compact()) 11.5f else 12.5f, if (message != null) p.danger else if (connected) p.text else p.muted).apply {
+            setPadding(dp(2), dp(2), dp(2), 0)
+            maxLines = 3
         })
+        if (connected) {
+            val s = speed
+            val seconds = ((android.os.SystemClock.elapsedRealtime() - DataStore.mobileConnectedAt) / 1000).coerceAtLeast(0)
+            val elapsed = String.format(Locale.US, "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+            val line = if (s != null) "↓ ${speedText(s.rxRateProxy)}   ↑ ${speedText(s.txRateProxy)}   $elapsed" else elapsed
+            column.addView(HappTheme.text(this, line, if (compact()) 12f else 13f, p.accent).apply { setPadding(dp(2), dp(2), dp(2), 0) })
+        }
+
+        val powerHost = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(0, dp(if (compact()) 8 else 12), 0, dp(4))
+        }
+        val powerButton = TextView(this).apply {
+            text = "⏻"
+            textSize = if (compact()) 34f else 40f
+            setTextColor(if (serviceState.canStop) p.success else p.text)
+            gravity = Gravity.CENTER
+            background = HappTheme.rounded(this@HappMimicActivity, p.card, 34, if (serviceState.canStop) p.success else p.border, 2)
+            isClickable = true
+            setOnClickListener { toggleConnection() }
+        }
+        powerHost.addView(powerButton, LinearLayout.LayoutParams(dp(if (compact()) 84 else 96), dp(if (compact()) 84 else 96)))
+        column.addView(powerHost, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+        val listTitle = HappTheme.text(this, "Список серверов", if (compact()) 14.5f else 16f, p.text, true)
+        listTitle.setPadding(dp(2), dp(if (compact()) 10 else 14), dp(2), dp(4))
+        column.addView(listTitle)
+        val listHost = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        column.addView(listHost)
+        listHost.addView(HappTheme.text(this, "Загрузка серверов…", 13f, p.muted).apply { setPadding(dp(2), dp(8), dp(2), 0) })
+        lifecycleScope.launch {
+            val rows = runCatching { loadServerRows() }.getOrDefault(emptyList())
+            if (tab == "home") renderServerList(listHost, rows)
+        }
+
+        val identity = HappTheme.text(this, "HWID: ${hwid()}", if (compact()) 11f else 12f, p.muted)
+        identity.setPadding(dp(2), dp(12), dp(2), dp(2))
+        identity.ellipsize = android.text.TextUtils.TruncateAt.MIDDLE
+        identity.setOnClickListener { SagerNet.trySetPrimaryClip(hwid()); toast("HWID скопирован") }
+        column.addView(identity)
+
+        val importRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(10), 0, dp(4)) }
+        importRow.addView(actionButton("Из буфера", primary = true) { importClipboard() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dp(6) })
+        importRow.addView(actionButton("QR-код") { openLegacy(null) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        column.addView(importRow, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+    }
+
+    private fun topIcon(symbol: String, onClick: () -> Unit): TextView = HappTheme.text(this, symbol, 20f, p.text, false).apply {
+        setPadding(dp(12), dp(6), dp(12), dp(6))
+        isClickable = true
+        setOnClickListener { onClick() }
+    }
+
+    private fun speedText(value: Long) = android.text.format.Formatter.formatShortFileSize(this, value) + "/s"
+
+    private fun hwid(): String = runCatching {
+        app.rawline.mobile.group.RequestIdentity.applyCustomHwidParams(app.rawline.mobile.group.DeviceDetails.get(), DataStore.subCustomHwidParams).hwid
+    }.getOrDefault("")
+
+    private suspend fun loadServerRows(): List<ServerRow> = withContext(Dispatchers.IO) {
+        val groups = runCatching { GroupRepo.all() }.getOrDefault(emptyList())
+        groups.flatMap { group ->
+            val members = runCatching { ProfileManager.members(group.id) }.getOrDefault(emptyList())
+            members.map { ServerRow(group, it) }
+        }
+    }
+
+    private fun renderServerList(host: LinearLayout, rows: List<ServerRow>) {
+        host.removeAllViews()
+        if (rows.isEmpty()) {
+            val empty = addCard(host, 8)
+            empty.addView(HappTheme.text(this, "Список серверов пуст", if (compact()) 14f else 15.5f, p.text, true))
+            empty.addView(HappTheme.text(this, "Добавьте подписку или профиль: «Из буфера», «QR-код» или «＋» сверху.", if (compact()) 12f else 13f, p.muted).apply { setPadding(0, dp(5), 0, 0) })
+            return
+        }
+        val selected = DataStore.selectedProxy
+        var lastGroupId = Long.MIN_VALUE
+        for (entry in rows) {
+            if (entry.group.id != lastGroupId) {
+                lastGroupId = entry.group.id
+                val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                header.addView(HappTheme.text(this, entry.group.displayName(), if (compact()) 12f else 13f, p.muted, true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                if (entry.group.isSubscription) {
+                    val info = entry.group.subInfo
+                    if (info.valid && info.hasQuota && info.total > 0) {
+                        header.addView(HappTheme.text(this, "${formatBytes(info.used)} / ${formatBytes(info.total)}", 11f, p.muted))
+                    }
+                }
+                host.addView(header, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+            }
+            host.addView(serverCard(entry, entry.profile.id == selected))
+        }
+    }
+
+    private fun serverCard(entry: ServerRow, isSelected: Boolean): LinearLayout {
+        val outbound = runCatching { entry.profile.outbound }.getOrNull()
+        val name = outbound?.displayName().orEmpty().ifEmpty { "Профиль #${entry.profile.id}" }
+        val type = outbound?.displayType().orEmpty().ifEmpty { outbound?.type.orEmpty() }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(pad(12)), dp(pad(10)), dp(pad(12)), dp(pad(10)))
+            background = HappTheme.rounded(this@HappMimicActivity, p.card, 14, if (isSelected) p.accent else p.border, if (isSelected) 2 else 1)
+            isClickable = true
+            setOnClickListener {
+                DataStore.selectedProxy = entry.profile.id
+                summaryProfileId = entry.profile.id
+                summaryProfileName = name
+                HappProtocols.matching(outbound)?.let { HappTheme.setSelectedProtocol(this@HappMimicActivity, it.id) }
+                toast(if (serviceState.canStop) "Сервер применится при следующем подключении" else "Выбран: $name")
+                refresh()
+            }
+        }
+        val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        left.addView(HappTheme.text(this, name, if (compact()) 13f else 14.5f, p.text, true))
+        left.addView(HappTheme.text(this, listOf(type, entry.group.displayName()).filter { it.isNotEmpty() }.joinToString(" · "), if (compact()) 10.5f else 11.5f, p.muted).apply { setPadding(0, dp(2), 0, 0) })
+        card.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        if (isSelected) card.addView(HappTheme.text(this, "●", 14f, p.accent, true))
+        card.setOnLongClickListener {
+            if (HappProtocols.configurable(outbound)) {
+                startActivity(Intent(this, HappProfileConfigActivity::class.java).putExtra(HappProfileConfigActivity.EXTRA_PROFILE_ID, entry.profile.id))
+                true
+            } else false
+        }
+        return card
+    }
+
+    private fun showAddMenu() {
+        val items = arrayOf("Из буфера обмена", "По URL / подписке", "QR-код", "Ручные настройки (все функции)")
+        AlertDialog.Builder(this)
+            .setTitle("Добавить профиль или подписку")
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> importClipboard()
+                    1 -> importUrl()
+                    else -> openLegacy(null)
+                }
+            }.show()
+    }
+
+    private fun toggleConnection() {
+        if (serviceState.canStop) {
+            SagerNet.stopService()
+        } else {
+            try {
+                connect.launch(null)
+            } catch (_: Exception) {
+                VpnRequestActivity.showConsentUnavailable(this)
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------------------ protocols

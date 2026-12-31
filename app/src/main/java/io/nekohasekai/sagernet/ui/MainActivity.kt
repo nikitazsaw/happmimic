@@ -210,6 +210,7 @@ class MainActivity : ThemedActivity(),
         } else {
             currentMainFragment = restored as? ToolbarFragment
         }
+        if (savedInstanceState == null) handleOpenScreen(intent)
         onBackPressedDispatcher.addCallback {
             val settings = supportFragmentManager.findFragmentById(R.id.fragment_holder) as? SettingsFragment
             if (settings != null && settings.childFragmentManager.backStackEntryCount > 0) {
@@ -371,9 +372,9 @@ class MainActivity : ThemedActivity(),
         when (intent?.getStringExtra(EXTRA_OPEN_SCREEN)) {
             "account_lab" -> displayFragment(SettingsFragment.forScreen("app.rawline.mobile.ui.AccountLabFragment", "Аккаунты TURN"))
             "logs" -> displayFragment(LogcatFragment())
-            "diagnostics" -> displayFragment(SettingsFragment.forScreen("io.nekohasekai.sagernet.ui.settings.DiagnosticsFragment", "Диагностика"))
+            "diagnostics" -> displayFragment(SettingsFragment.forScreen("app.rawline.mobile.ui.settings.DiagnosticsFragment", "Диагностика"))
             "settings" -> displayFragment(SettingsFragment())
-            "profiles" -> displayFragment(GroupFragment())
+            "profiles" -> displayFragmentWithId(homeId)
             "stats" -> displayFragment(DashboardFragment())
         }
     }
