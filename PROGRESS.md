@@ -1,93 +1,33 @@
 # HappMimic — PROGRESS
 
-Последнее обновление: 2026-12-30
+Последнее обновление: 2026-12-31
 
 ## Текущее состояние
 
-Этап 0 (диагностика) завершён, исходники RawlineMobile не изменялись. Идёт подготовка к оригинальной сборке RawlineMobile; для неё не хватает нескольких компонентов Android SDK/NDK и Rust-тулчейна, требуется подтверждение пользователя на установку.
+Приложение HappMimic 0.2.0 (applicationId `app.happmimic.mobile`) собирается локально и в CI, установлено на эмулятор и проверено скриншотами. Главный экран переделан под стиль Happ: список серверов по подпискам, большая кнопка питания, HWID, кнопки «Из буфера» и «QR-код», верхняя панель с ＋ и ⚙.
 
-- Репозиторий: `HappMimic/` (форк `https://github.com/ttrroyy/RawlineMobile`, ветка `dev`).
+- Репозиторий: `nikitazsaw/happmimic` (форк `ttrroyy/RawlineMobile`, ветка `dev`).
 - Рабочая ветка: `feature/happmimic-development`.
-- Базовый коммит `dev`: `4874e5f6` (`Render exit IP (with flag) and speedtest throughput directly on home server cards`).
-- Коммит диагностики: `dcf73cc6` (`chore: initialize HappMimic workspace and record diagnostics`).
-- Исходный код приложения пока не менялся.
-
-## Диагностика окружения
-
-| Компонент | Результат |
-|---|---|
-| ОС | Windows 11 Pro, 10.0.26100, x86_64 |
-| CPU | Intel Core i5-12400, 6 ядер / 12 потоков |
-| RAM | 16 ГБ (16 943 685 632 байт) |
-| Диск C: | 476 ГБ всего, 112 ГБ свободно |
-| Git | 2.56.1.windows.1 |
-| JDK | 17.0.12 LTS (Oracle), `JAVA_HOME` не задан |
-| Android SDK | `C:\Users\Юзка\AppData\Local\Android\Sdk` (`ANDROID_HOME` не задан) |
-| Android Build Tools | установлены 36.0.0; проект требует 35.0.1 |
-| Android Platform | установлен android-36; проект требует compileSdk 35 |
-| Android NDK | установлен 27.2.12479018; CI/скрипты требуют 28.2.13676358 |
-| Android Studio | не найдена |
-| Gradle | wrapper 8.10.2 (в кэше только 9.1.0; 8.10.2 будет скачан wrapper'ом) |
-| Kotlin / AGP | Kotlin 2.0.21, AGP 8.8.1 (в `buildSrc`) |
-| Go | 1.27.4 windows/amd64 |
-| Rust | toolchain 1.94.1 в `~/.rustup/toolchains/stable-x86_64-pc-windows-msvc`, `cargo`/`rustc` не в PATH, `rustup` отсутствует; скрипт CSQTT 2.6 требует Rust 1.97.1 |
-| Python | 3.11.9 |
-| Доп. инструменты | CMake, Ninja, pkg-config отсутствуют; Perl есть |
-| WSL2 | `wsl.exe` присутствует, но `wsl --list --quiet` зависает; установленный дистрибутив не обнаружен; проверка optional features требует прав администратора; Docker отсутствует |
-| MSVC / VS Build Tools | не найдены; в Rust toolchain 1.94.1 отсутствует линкер, поэтому host-сборка Rust на Windows сейчас невозможна |
-| Эмулятор | WHPX доступен; system image `android-36;default;x86_64` установлен; AVD пока нет; подключённых устройств нет |
-| HappMimic | папка создана клонированием RawlineMobile `dev`; исходники чистые, ветка `feature/happmimic-development` |
+- Коммиты: `4874e5f6` (база dev), `dcf73cc6`/`ecd01e44` (диагностика), `581d312c` (свой README), `c229be5d` (ребрендинг + новый UI), `f6a7891e` (главная в стиле Happ), `0f2edf4d` (возврат исходных TURN-дефолтов после падения тестов CI).
 
 ## Выполненные этапы
 
-- [x] Этап 0. Диагностика компьютера и инструментов.
-- [ ] Этап 1. Оригинальная сборка RawlineMobile.
-- [ ] Этап 2. Исследование протоколов и лицензий.
-- [ ] Этап 3. Матрица протоколов; остановка и подтверждение пользователя.
-- [ ] Этапы 5–20. Ребрендинг, UI, функции, интеграции протоколов.
+- [x] Этап 0. Диагностика окружения (JDK 17, SDK 35, NDK 28.2, Rust 1.97.1 + cargo-ndk, эмулятор API 36).
+- [x] Этап 1. Оригинальная сборка RawlineMobile: CI run 52803915628 успешен, APK в `releases/tag/v0.1.0-original`; локальная сборка оригинала воспроизведена (RawlineCore.aar, schema, carriers).
+- [x] Этап 2. Ребрендинг HappMimic: package `app.happmimic.mobile`, имя/иконка/тема, строки локалей, APK-префикс `HappMimic-`.
+- [x] Этап 3. Новый UI: HappMimicActivity (главная в стиле Happ, протоколы, профили, статистика, «Ещё»), HappProfileConfigActivity (режим WG/Raw, порты, пароль, TURN, воркеры, TCP/TLS, SNI, MASQUE), темы Midnight Green/AMOLED/Dark/Light, компактный режим, deep link `happmimic://` (служебный, не протокол).
+- [x] Этап 4. THIRD_PARTY_LICENSES.md (PolyForm Noncommercial для CSQTT/CSQTTR/CSQTT-Compat отмечен).
+- [ ] Этап 5. Релиз HappMimic v0.2.0 (после зелёного CI).
+- [ ] Этап 6+. RoVS, Jorey, ToTS ×2 — интеграция и проверка реальным трафиком; расширенные функции (split tunneling, Smart Connect, виджеты, ПК-версия).
 
-## Исследованные компоненты
+## Проверки
 
-- Структура RawlineMobile: `app/` (Kotlin/Java, 613 Kotlin-файлов), `native/` (prebuilt `.so.xz` для части carrier-клиентов), `carriers/` (Go-обёртки), `scripts/` (сборка нативных клиентов и ядра), `buildSrc/` (Gradle-конфигурация), `.github/actions/` (CI-сборка).
-- CI-сборка требует: staging `native/`, сборку `RawlineCore.aar` из `ttrroyy/Rawline` (Go/gomobile, NDK 28.2), сборку `libqwdtt.so`, `libpsiphon.so`, `libfreeturn.so`, `libolcrtc.so`, `libcsqtt26.so` (NDK 28.2; для CSQTT 2.6 — Rust 1.97.1, cargo-ndk 4.1.2, CMake/Ninja), загрузку `routeprofiles` и `sing-box-dashboard`, затем Gradle-задачи `app:testOssDebugUnitTest app:assembleOssDebug`.
+- Локальная сборка: `app:assembleOssDebug` успешна, APK HappMimic-0.2.0-{arm64-v8a,armeabi-v7a,universal,x86_64}-debug.apk.
+- Эмулятор: установка, запуск, импорт тестового профиля qWDTT из JSON-подписки по URL, выбор сервера, запрос VPN-разрешения, старт ядра, сессии TURN/DTLS до рукопожатия, корректное сообщение об ошибке при неверном пароле («Ошибка: Failed: …» на главном экране).
+- CI: 718 тестов, ранее 2 падения (AccountLabTest, MrttLinkTest) из-за изменённых дефолтов TURN — дефолты возвращены к исходным, классы прогнаны локально успешно; текущий run 52946802370 в работе.
 
-## Реализованные функции
+## Ограничения
 
-Пока нет — исходники не изменялись.
-
-## Изменённые файлы
-
-- `PROGRESS.md` — создан для ведения журнала работ.
-
-## Выполненные команды
-
-- `git clone --branch dev --single-branch https://github.com/ttrroyy/RawlineMobile.git .` в `HappMimic/`.
-- `git checkout -b feature/happmimic-development`.
-- Диагностика: `java -version`, `git --version`, `go version`, `rustc --version`, `df -h`, `sdkmanager --list_installed`, `sdkmanager --list`, `emulator -accel-check`, `adb devices`, `wsl --list --quiet`.
-
-## Результаты сборки
-
-Оригинальная сборка ещё не запускалась: не хватает `platforms;android-35`, `build-tools;35.0.1`, `ndk;28.2.13676358`, CMake/Ninja, Rust 1.97.1 + rustup + cargo-ndk, gomobile, а также сборки `RawlineCore.aar` и нативных carrier-клиентов.
-
-## Результаты тестирования
-
-Не выполнялось.
-
-## Найденные ошибки
-
-- `rg` в Git Bash отсутствует — используется `grep`/`find`.
-- Скрипты сборки carrier-клиентов захардкоживают путь NDK `toolchains/llvm/prebuilt/linux-x86_64/bin`; на Windows NDK содержит `windows-x86_64/bin` (там есть bash-обёртки clang и `llvm-readelf`). Нужен либо WSL/Linux, либо локальный обход через junction/симлинк `linux-x86_64 -> windows-x86_64` внутри установленного NDK.
-
-## Нерешённые проблемы
-
-- Нет разрешения пользователя на установку недостающих компонентов SDK/NDK/Rust/WSL2 и загрузку зависимостей сборки.
-- Официальная сборка RawlineMobile идёт на Ubuntu: скрипты используют Linux-путь NDK (`linux-x86_64`) и Linux-пакеты (`gcc-multilib`, CMake, Ninja, pkg-config). Windows-native путь не поддерживается CI и требует обходов; надёжный вариант — WSL2 Ubuntu.
-- Не проверена работоспособность `gomobile bind` на Windows; при невозможности потребуется WSL2 Ubuntu или Linux-среда.
-
-## Следующий шаг
-
-Получить подтверждение на установку недостающих компонентов, выполнить оригинальную сборку RawlineMobile (`app:assembleOssDebug` и `app:testOssDebugUnitTest`), проверить APK на эмуляторе и зафиксировать результат коммитом.
-
-## Последний commit hash
-
-`dcf73cc6` (`chore: initialize HappMimic workspace and record diagnostics`); базовый `dev` — `4874e5f6`.
+- Реальный трафик протоколов не проверялся (нет реального сервера/учётных данных): работоспособность подтверждается только на реальном сервере.
+- RoVS, Jorey, ToTS · ВБ Чат, ToTS · VK Workspace / MAX помечены «в разработке» и не подключены к ядру.
+- Версия для ПК не начата.
