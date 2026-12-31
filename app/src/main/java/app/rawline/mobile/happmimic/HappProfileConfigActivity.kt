@@ -394,12 +394,12 @@ class HappProfileConfigActivity : AppCompatActivity() {
         if (mr != null) {
             val sourceCard = card()
             sourceCard.addView(HappTheme.text(this, "Источник TURN", 13.5f, p.text, true))
-            sourceCard.addView(HappTheme.text(this, "VK, MAX или VK Teams без аккаунта. По умолчанию — VK Teams без аккаунта.", 11.5f, p.muted).apply { setPadding(0, dp(3), 0, dp(8)) })
+            sourceCard.addView(HappTheme.text(this, "VK, MAX или VK Teams без аккаунта. Без привязки профиль работает от аккаунта VK.", 11.5f, p.muted).apply { setPadding(0, dp(3), 0, dp(8)) })
             sourceCard.addView(selectableChips(listOf("vk" to "VK", "max" to "MAX", "teams" to "VK Teams"), selectedProvider) { value ->
                 selectedProvider = value
             })
         } else {
-            teamsSwitch = switchCard("Источник TURN", "VK Teams без аккаунта. По умолчанию — VK Teams.", q.preferTeams)
+            teamsSwitch = switchCard("Источник TURN", "VK Teams без аккаунта (вместо аккаунта VK).", q.preferTeams)
         }
         val accountCard = card()
         accountCard.addView(HappTheme.text(this, "TURN-аккаунт", 13.5f, p.text, true))
