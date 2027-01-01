@@ -34,7 +34,7 @@ object DeployProtocol {
     fun qwdttForeignProbe(prefix: String = ""): String = "p="+quote(prefix.trimEnd('/'))+"\nunit=\"\$p/etc/systemd/system/wdtt.service\"\nif [ -e \"\$p/var/lib/wdtt-server-installer/ownership\" ] || [ -L \"\$p/var/lib/wdtt-server-installer/ownership\" ] ||\n   [ -e \"\$p/etc/wdtt/.android-deploy-preserved\" ] || [ -L \"\$p/etc/wdtt/.android-deploy-preserved\" ] ||\n   { [ -f \"\$unit\" ] && grep -Eq '^# (Managed by WDTT Plus|WDTT deploy compatibility:)' \"\$unit\"; }; then\n  printf 'QWDTT_FOREIGN=1\\n'\nelse\n  printf 'QWDTT_FOREIGN=0\\n'\nfi"
     fun qwdttForeign(output: String): Boolean? = Regex("""(?m)^QWDTT_FOREIGN=([01])\s*$""").find(output)?.groupValues?.get(1)?.let { it == "1" }
     const val QWDTT_FOREIGN_REFUSAL = "На сервере установлен WDTT Plus или хранятся его ключи: установщик qWDTT использует те же файлы и удалил бы их. " +
-        "Выберите другой VPS или сначала удалите WDTT Plus из Rawline, сохранив резервную копию"
+        "Выберите другой VPS или сначала удалите WDTT Plus из HappMimic, сохранив резервную копию"
 
     /**
      * Desktop qwdttGuardedInstall: qWDTT's deploy.sh stops and deletes the running server before the new one is ready, so

@@ -116,7 +116,7 @@ object MrttDeploy {
             override fun add(hostkey: HostKey?,userinfo: UserInfo?) {}
             override fun remove(host: String?,type: String?) {}
             override fun remove(host: String?,type: String?,key: ByteArray?) {}
-            override fun getKnownHostsRepositoryID() = "Rawline encrypted servers"
+            override fun getKnownHostsRepositoryID() = "HappMimic encrypted servers"
             override fun getHostKey(): Array<HostKey> = emptyArray()
             override fun getHostKey(host: String?,type: String?): Array<HostKey> = emptyArray()
         }

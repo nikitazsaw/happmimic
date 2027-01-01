@@ -78,6 +78,8 @@ class MainActivity : ThemedActivity(),
         const val EXTRA_IMPORT_TEXTS = "importTexts"
         /** Opens one legacy HappMimic screen from the new HappMimic UI: account_lab, logs, diagnostics, settings, profiles, stats. */
         const val EXTRA_OPEN_SCREEN = "openScreen"
+        /** Back at the root legacy screen returns to the new HappMimic UI instead of the old home. */
+        const val EXTRA_RETURN_TO_HAPP = "returnToHapp"
     }
 
     lateinit var binding: LayoutMainBinding
@@ -219,6 +221,8 @@ class MainActivity : ThemedActivity(),
                 supportFragmentManager.popBackStack()
             } else if (binding.drawerLayout.isDrawerOpen(androidx.core.view.GravityCompat.START)) {
                 binding.drawerLayout.closeDrawers()
+            } else if (intent.getBooleanExtra(EXTRA_RETURN_TO_HAPP, false)) {
+                finish()
             } else if (isHome(supportFragmentManager.findFragmentById(R.id.fragment_holder))) {
                 moveTaskToBack(true)
             } else {

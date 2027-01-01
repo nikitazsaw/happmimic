@@ -577,7 +577,7 @@
     <string name="edit_as_json">Sunting sebagai JSON</string>
     <string name="raw_json_invalid">JSON bukan profil yang valid untuk jenis ini</string>
     <string name="project_website">Situs web proyek</string>
-    <string name="support_throne">Dukung Throne</string>
+    <string name="support_throne">Dukung HappMimic</string>
     <string name="tri_state_default">Pertahankan default</string>
     <string name="tri_state_on">Aktif</string>
     <string name="tri_state_off">Nonaktif</string>
@@ -1875,7 +1875,7 @@
     <string name="diagnostics_contention">Kontensi lock</string>
     <string name="diagnostics_contention_sum">Mencatat di mana goroutine menunggu lock dan channel.</string>
     <string name="diagnostics_trace">Jejak eksekusi (berkas lebih besar)</string>
-    <string name="diagnostics_include_logs">Sertakan log Throne</string>
+    <string name="diagnostics_include_logs">Sertakan log HappMimic</string>
     <string name="diagnostics_include_logs_sum">Log berisi domain yang dikunjungi dan alamat server.</string>
     <string name="diagnostics_start">Mulai</string>
     <string name="diagnostics_save">Simpan…</string>
@@ -2028,8 +2028,8 @@
         <item quantity="other">Hanya pengguna pertama dari %1$d yang diimpor.</item>
     </plurals>
     <string name="validation_import_xray_unstorable">Profil VLESS tidak dapat menyimpan pengaturan ini, jadi diabaikan. Outbound seperti itu dipertahankan apa adanya hanya jika tidak ada hal lain di dalamnya yang perlu diperbaiki.</string>
-    <string name="validation_import_xray_rename_protects">Ganti nama kunci ini menjadi \"%1$s\": Throne hanya membaca ejaan itu, dan membuang nilainya akan melemahkan keamanan koneksi.</string>
-    <string name="validation_import_xray_rename">Ganti nama kunci ini menjadi \"%1$s\": Throne hanya membaca ejaan itu, jadi nilainya diabaikan.</string>
+    <string name="validation_import_xray_rename_protects">Ganti nama kunci ini menjadi \"%1$s\": HappMimic hanya membaca ejaan itu, dan membuang nilainya akan melemahkan keamanan koneksi.</string>
+    <string name="validation_import_xray_rename">Ganti nama kunci ini menjadi \"%1$s\": HappMimic hanya membaca ejaan itu, jadi nilainya diabaikan.</string>
     <string name="validation_import_xray_verbatim">Diimpor sebagai outbound Xray kustom untuk mempertahankan %1$s, yang akan dibuang oleh profil VLESS.</string>
     <string name="validation_import_json_syntax">Bukan JSON yang valid: %1$s di baris %2$s, kolom %3$s.</string>
     <string name="validation_import_unparsed">Tidak dapat diparse.</string>
@@ -2123,7 +2123,7 @@
     <string name="validation_xray_extra_invalid">Nilai extra bukan objek JSON yang valid, jadi diabaikan.</string>
     <string name="validation_xray_finalmask_json">Nilai finalmask bukan JSON yang valid (%1$s), jadi diabaikan.</string>
     <string name="validation_xray_finalmask_object">Nilai finalmask harus berupa objek JSON, jadi diabaikan.</string>
-    <string name="validation_xray_network">Throne tidak mendukung transport Xray \"%1$s\". Gunakan raw, xhttp, ws, httpupgrade, grpc, kcp atau xdrive.</string>
+    <string name="validation_xray_network">HappMimic tidak mendukung transport Xray \"%1$s\". Gunakan raw, xhttp, ws, httpupgrade, grpc, kcp atau xdrive.</string>
     <string name="validation_xray_security">Xray tidak mendukung security \"%1$s\". Gunakan none, tls atau reality.</string>
     <string name="validation_xray_reality_network">REALITY hanya berfungsi dengan transport raw, xhttp atau grpc.</string>
     <string name="validation_xray_reality_hellogolang">REALITY tidak dapat menggunakan sidik jari hellogolang; pilih yang lain.</string>
@@ -2238,7 +2238,7 @@
     <string name="validation_wg_signature_unknown">Tag &lt;%1$s&gt; tidak dikenal. Gunakan &lt;b 0x...&gt;, &lt;r N&gt;, &lt;rc N&gt;, &lt;rd N&gt;, &lt;dz N&gt;, &lt;t&gt;, &lt;d&gt; atau &lt;ds&gt;.</string>
     <string name="validation_wg_unknown_setting">Pengaturan tidak dikenal, diabaikan.</string>
     <string name="validation_wg_peer_sections">Hanya bagian [Peer] terakhir dari %1$s yang digunakan.</string>
-    <string name="validation_wg_allowed_ips_ignored">Diabaikan; Throne mengirim semua lalu lintas profil ini melalui tunnel.</string>
+    <string name="validation_wg_allowed_ips_ignored">Diabaikan; HappMimic mengirim semua lalu lintas profil ini melalui tunnel.</string>
     <string name="validation_wg_no_endpoint">Bagian [Peer] tidak memiliki Endpoint seperti vpn.example.com:51820.</string>
     <string name="validation_wg_peers">Hanya peer pertama dari %1$s yang digunakan.</string>
     <string name="validation_wg_address_required">Setidaknya satu alamat lokal diperlukan, mis. 10.0.0.2/32.</string>
@@ -2272,7 +2272,7 @@
     <string name="validation_oc_reported_os_unknown">OS yang dilaporkan tidak dikenal, diabaikan: %1$s</string>
     <string name="validation_oc_token_mode_unsupported">Mode token tidak didukung, diabaikan: %1$s</string>
     <string name="validation_oc_form_entry_format">Diharapkan --form-entry=FORM:OPTION=VALUE, diabaikan: %1$s</string>
-    <string name="validation_oc_proxy_ignored">Konfigurasikan proksi melalui rantai Throne sebagai gantinya, diabaikan: %1$s</string>
+    <string name="validation_oc_proxy_ignored">Konfigurasikan proksi melalui rantai HappMimic sebagai gantinya, diabaikan: %1$s</string>
     <string name="validation_oc_option_unknown">Opsi OpenConnect tidak dikenal, diabaikan: %1$s</string>
     <string name="validation_oc_dpd_raised">%1$s %2$s dinaikkan menjadi 2s, interval terpendek yang digunakan titik akhir.</string>
     <string name="validation_oc_anyconnect_dtd">Profil AnyConnect yang membawa DTD tidak diterima.</string>
@@ -2361,10 +2361,10 @@
     <string name="validation_custom_xray_reverse">Proksi terbalik dihapus dari konfigurasi yang diimpor: ini akan memungkinkan server menjangkau perangkat ini dan jaringannya.</string>
     <string name="validation_custom_inbound_removed">Inbound ini dihapus dari konfigurasi yang diimpor: ini dapat memungkinkan perangkat lain terhubung melalui perangkat ini. Hanya inbound tun dan proksi lokal yang mendengarkan di 127.0.0.1 atau ::1 yang dipertahankan.</string>
     <string name="validation_custom_clash_api">Clash API dihapus dari konfigurasi yang diimpor: halaman web dan program di perangkat ini dapat menggunakannya untuk mengendalikan inti, dan pengaturan external_ui-nya mengunduh berkas.</string>
-    <string name="validation_custom_v2ray_api">V2Ray API dihapus dari konfigurasi yang diimpor: inti Throne dibangun tanpanya dan tidak akan mulai, dan ini akan membuka port statistik di perangkat ini.</string>
-    <string name="validation_custom_xray_inbounds">Inbound dihapus dari konfigurasi yang diimpor: Throne menambahkan inbound lokalnya sendiri, dan inbound ini dapat memungkinkan perangkat lain terhubung melalui perangkat ini.</string>
-    <string name="validation_custom_xray_env">Variabel lingkungan dihapus dari konfigurasi yang diimpor: variabel itu akan berlaku untuk inti Throne dan program yang dijalankannya.</string>
-    <string name="validation_custom_xray_geodata">Pembaru geodata dihapus dari konfigurasi yang diimpor: ini akan mengunduh berkas dari alamat yang dipilih pengirim dan mengganti berkas di folder Throne.</string>
+    <string name="validation_custom_v2ray_api">V2Ray API dihapus dari konfigurasi yang diimpor: inti HappMimic dibangun tanpanya dan tidak akan mulai, dan ini akan membuka port statistik di perangkat ini.</string>
+    <string name="validation_custom_xray_inbounds">Inbound dihapus dari konfigurasi yang diimpor: HappMimic menambahkan inbound lokalnya sendiri, dan inbound ini dapat memungkinkan perangkat lain terhubung melalui perangkat ini.</string>
+    <string name="validation_custom_xray_env">Variabel lingkungan dihapus dari konfigurasi yang diimpor: variabel itu akan berlaku untuk inti HappMimic dan program yang dijalankannya.</string>
+    <string name="validation_custom_xray_geodata">Pembaru geodata dihapus dari konfigurasi yang diimpor: ini akan mengunduh berkas dari alamat yang dipilih pengirim dan mengganti berkas di folder HappMimic.</string>
     <string name="validation_custom_xray_webhook">Webhook dihapus dari aturan perutean ini: ini akan mengirim detail setiap koneksi yang cocok ke alamat yang dipilih pengirim.</string>
     <string name="validation_autoselector_countries">Gunakan kode negara dua huruf dipisahkan koma, mis. DE,NL,FR.</string>
     <string name="validation_autoselector_build_limit">Tidak dapat menjalankan lebih banyak profil daripada yang diberi peringkat (%1$s).</string>

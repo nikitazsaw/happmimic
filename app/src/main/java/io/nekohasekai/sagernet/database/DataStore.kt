@@ -143,7 +143,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
         set(value) = configurationStore.putString(Key.WEBDAV_PASSWORD, value)
 
     var webdavPath: String?
-        get() = configurationStore.getString(Key.WEBDAV_PATH) ?: "Rawline"
+        get() = configurationStore.getString(Key.WEBDAV_PATH) ?: "HappMimic"
         set(value) = configurationStore.putString(Key.WEBDAV_PATH, value)
 
     /** This device in the WebDAV backup list: a random UUID made on first use, never backed up or restored. */

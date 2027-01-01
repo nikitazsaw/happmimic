@@ -261,7 +261,7 @@ class AccountLabFragment : PreferenceFragmentCompat() {
                     which < allRows.size * 2 -> allRows[which - allRows.size].slot
                     else -> null
                 }
-                val title = if (slot != null) allRows.first { it.slot == slot }.title else ru("Привязки Rawline")
+                val title = if (slot != null) allRows.first { it.slot == slot }.title else ru("Привязки HappMimic")
                 promptExportPassword(slot, title, qrMode)
             }
             .setNegativeButton(android.R.string.cancel, null)

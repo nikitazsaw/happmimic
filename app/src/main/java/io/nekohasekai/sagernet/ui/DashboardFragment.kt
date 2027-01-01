@@ -455,7 +455,7 @@ class DashboardFragment : ToolbarFragment(R.layout.layout_dashboard), Toolbar.On
                 }
                 var changed = false;
                 if (!entry) {
-                  servers.push({ id: ID, name: "Rawline", url: url, secret: secret });
+                  servers.push({ id: ID, name: "HappMimic", url: url, secret: secret });
                   changed = true;
                 } else if (entry.url !== url || entry.secret !== secret) {
                   entry.url = url;

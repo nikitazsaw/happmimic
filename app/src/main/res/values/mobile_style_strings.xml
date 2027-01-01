@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="qmobile_surface_themes_new" translatable="false">
-        <item>Rawline OLED</item>
-        <item>Rawline White</item>
-        <item>Rawline Pastel Dark</item>
-        <item>Rawline Pastel Light</item>
-        <item>Rawline Grey</item>
-        <item>Rawline Winter</item>
+        <item>HappMimic OLED</item>
+        <item>HappMimic White</item>
+        <item>HappMimic Pastel Dark</item>
+        <item>HappMimic Pastel Light</item>
+        <item>HappMimic Grey</item>
+        <item>HappMimic Winter</item>
     </string-array>
     <string-array name="qmobile_surface_values_new" translatable="false">
         <item>oled</item>

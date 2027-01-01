@@ -969,7 +969,7 @@
     <string name="profiles_update_subscription">تحديث الاشتراك</string>
 
     <string name="project_website">موقع المشروع</string>
-    <string name="support_throne">ادعم Throne</string>
+    <string name="support_throne">ادعم HappMimic</string>
     <string name="protocol_version">إصدار البروتوكول</string>
     <string name="quic_idle_timeout">مهلة الخمول</string>
     <string name="quic_initial_packet_size">حجم الحزمة الأولي</string>
@@ -1983,7 +1983,7 @@
     <string name="diagnostics_contention">تنافس الأقفال</string>
     <string name="diagnostics_contention_sum">يسجّل المواضع التي تنتظر فيها goroutines على الأقفال والقنوات.</string>
     <string name="diagnostics_trace">تتبع التنفيذ (ملف أكبر)</string>
-    <string name="diagnostics_include_logs">تضمين سجلات Throne</string>
+    <string name="diagnostics_include_logs">تضمين سجلات HappMimic</string>
     <string name="diagnostics_include_logs_sum">تحتوي السجلات على النطاقات التي زرتها وعناوين الخوادم.</string>
     <string name="diagnostics_start">بدء</string>
     <string name="diagnostics_save">حفظ…</string>
@@ -2166,8 +2166,8 @@
         <item quantity="other">تم استيراد أول مستخدم فقط من أصل %1$d.</item>
     </plurals>
     <string name="validation_import_xray_unstorable">لا يمكن لملف VLESS تخزين هذا الإعداد، لذا تم تجاهله. يُحفظ هذا الصادر كما كُتب فقط عندما لا يحتاج أي شيء آخر فيه إلى إصلاح.</string>
-    <string name="validation_import_xray_rename_protects">أعد تسمية هذا المفتاح إلى «%1$s»: يقرأ Throne هذه الصيغة فقط، وحذف قيمته سيُضعف أمان الاتصال.</string>
-    <string name="validation_import_xray_rename">أعد تسمية هذا المفتاح إلى «%1$s»: يقرأ Throne هذه الصيغة فقط، لذا تم تجاهل قيمته.</string>
+    <string name="validation_import_xray_rename_protects">أعد تسمية هذا المفتاح إلى «%1$s»: يقرأ HappMimic هذه الصيغة فقط، وحذف قيمته سيُضعف أمان الاتصال.</string>
+    <string name="validation_import_xray_rename">أعد تسمية هذا المفتاح إلى «%1$s»: يقرأ HappMimic هذه الصيغة فقط، لذا تم تجاهل قيمته.</string>
     <string name="validation_import_xray_verbatim">تم الاستيراد كصادر Xray مخصص للإبقاء على %1$s، الذي كان ملف VLESS سيُسقطه.</string>
     <string name="validation_import_json_syntax">JSON غير صالح: %1$s عند السطر %2$s، العمود %3$s.</string>
     <string name="validation_import_unparsed">تعذّر تحليله.</string>
@@ -2266,7 +2266,7 @@
     <string name="validation_xray_extra_invalid">قيمة extra ليست كائن JSON صالحًا، لذا تم تجاهلها.</string>
     <string name="validation_xray_finalmask_json">قيمة finalmask ليست JSON صالحًا (%1$s)، لذا تم تجاهلها.</string>
     <string name="validation_xray_finalmask_object">يجب أن تكون قيمة finalmask كائن JSON، لذا تم تجاهلها.</string>
-    <string name="validation_xray_network">لا يدعم Throne وسيلة نقل Xray «%1$s». استخدم raw أو xhttp أو ws أو httpupgrade أو grpc أو kcp أو xdrive.</string>
+    <string name="validation_xray_network">لا يدعم HappMimic وسيلة نقل Xray «%1$s». استخدم raw أو xhttp أو ws أو httpupgrade أو grpc أو kcp أو xdrive.</string>
     <string name="validation_xray_security">لا يدعم Xray الأمان «%1$s». استخدم none أو tls أو reality.</string>
     <string name="validation_xray_reality_network">يعمل REALITY فقط مع وسيلة النقل raw أو xhttp أو grpc.</string>
     <string name="validation_xray_reality_hellogolang">لا يستطيع REALITY استخدام بصمة hellogolang؛ اختر بصمة أخرى.</string>
@@ -2386,7 +2386,7 @@
     <string name="validation_wg_signature_unknown">وسم غير معروف &lt;%1$s&gt;. استخدم &lt;b 0x...&gt; أو &lt;r N&gt; أو &lt;rc N&gt; أو &lt;rd N&gt; أو &lt;dz N&gt; أو &lt;t&gt; أو &lt;d&gt; أو &lt;ds&gt;.</string>
     <string name="validation_wg_unknown_setting">إعداد غير معروف، تم تجاهله.</string>
     <string name="validation_wg_peer_sections">يُستخدم آخر قسم [Peer] فقط من أصل %1$s أقسام.</string>
-    <string name="validation_wg_allowed_ips_ignored">تم التجاهل؛ يمرر Throne كل حركة هذا الملف عبر النفق.</string>
+    <string name="validation_wg_allowed_ips_ignored">تم التجاهل؛ يمرر HappMimic كل حركة هذا الملف عبر النفق.</string>
     <string name="validation_wg_no_endpoint">قسم [Peer] لا يحتوي على Endpoint مثل vpn.example.com:51820.</string>
     <string name="validation_wg_peers">يُستخدم أول نظير فقط من أصل %1$s.</string>
     <string name="validation_wg_address_required">مطلوب عنوان محلي واحد على الأقل، مثل 10.0.0.2/32.</string>
@@ -2420,7 +2420,7 @@
     <string name="validation_oc_reported_os_unknown">نظام تشغيل مُبلَّغ عنه غير معروف، تم التجاهل: %1$s</string>
     <string name="validation_oc_token_mode_unsupported">وضع رمز غير مدعوم، تم التجاهل: %1$s</string>
     <string name="validation_oc_form_entry_format">المتوقع --form-entry=FORM:OPTION=VALUE، تم التجاهل: %1$s</string>
-    <string name="validation_oc_proxy_ignored">اضبط البروكسي عبر سلسلة Throne بدلًا من ذلك، تم التجاهل: %1$s</string>
+    <string name="validation_oc_proxy_ignored">اضبط البروكسي عبر سلسلة HappMimic بدلًا من ذلك، تم التجاهل: %1$s</string>
     <string name="validation_oc_option_unknown">خيار OpenConnect غير معروف، تم التجاهل: %1$s</string>
     <string name="validation_oc_dpd_raised">رُفع %1$s %2$s إلى 2s، وهي أقصر فترة تستخدمها نقطة النهاية.</string>
     <string name="validation_oc_anyconnect_dtd">ملف AnyConnect الذي يحمل DTD غير مقبول.</string>
@@ -2509,10 +2509,10 @@
     <string name="validation_custom_xray_reverse">أُزيل البروكسي العكسي من التكوين المستورد: كان سيتيح للخادم الوصول إلى هذا الجهاز وشبكته.</string>
     <string name="validation_custom_inbound_removed">أُزيل هذا الوارد من التكوين المستورد: قد يتيح لأجهزة أخرى الاتصال عبر هذا الجهاز. يُبقى فقط على واردات tun والبروكسيات المحلية التي تستمع على 127.0.0.1 أو ::1.</string>
     <string name="validation_custom_clash_api">أُزيلت Clash API من التكوين المستورد: يمكن لصفحات الويب والبرامج على هذا الجهاز استخدامها للتحكم في النواة، كما أن إعدادها external_ui ينزّل ملفات.</string>
-    <string name="validation_custom_v2ray_api">أُزيلت V2Ray API من التكوين المستورد: نواة Throne مبنية بدونها ولن تبدأ، وكانت ستفتح منفذ إحصائيات على هذا الجهاز.</string>
-    <string name="validation_custom_xray_inbounds">أُزيلت الواردات من التكوين المستورد: يضيف Throne وارده المحلي الخاص، وقد تتيح هذه لأجهزة أخرى الاتصال عبر هذا الجهاز.</string>
-    <string name="validation_custom_xray_env">أُزيلت متغيرات البيئة من التكوين المستورد: كانت ستسري على نواة Throne والبرامج التي تشغّلها.</string>
-    <string name="validation_custom_xray_geodata">أُزيل محدّث geodata من التكوين المستورد: كان سينزّل ملفات من عناوين اختارها المُرسِل ويستبدل ملفات في مجلد Throne.</string>
+    <string name="validation_custom_v2ray_api">أُزيلت V2Ray API من التكوين المستورد: نواة HappMimic مبنية بدونها ولن تبدأ، وكانت ستفتح منفذ إحصائيات على هذا الجهاز.</string>
+    <string name="validation_custom_xray_inbounds">أُزيلت الواردات من التكوين المستورد: يضيف HappMimic وارده المحلي الخاص، وقد تتيح هذه لأجهزة أخرى الاتصال عبر هذا الجهاز.</string>
+    <string name="validation_custom_xray_env">أُزيلت متغيرات البيئة من التكوين المستورد: كانت ستسري على نواة HappMimic والبرامج التي تشغّلها.</string>
+    <string name="validation_custom_xray_geodata">أُزيل محدّث geodata من التكوين المستورد: كان سينزّل ملفات من عناوين اختارها المُرسِل ويستبدل ملفات في مجلد HappMimic.</string>
     <string name="validation_custom_xray_webhook">أُزيل webhook من قاعدة التوجيه هذه: كان سيرسل تفاصيل كل اتصال مطابق إلى عنوان اختاره المُرسِل.</string>
     <string name="validation_autoselector_countries">استخدم رموز بلدان من حرفين مفصولة بفواصل، مثل DE,NL,FR.</string>
     <string name="validation_autoselector_build_limit">لا يمكن تشغيل ملفات أكثر من عدد الملفات المصنَّفة (%1$s).</string>

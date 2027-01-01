@@ -50,7 +50,7 @@ class SaveDocument(private val mime: String) : ActivityResultContract<String, Ur
 
     private fun fallback(context: Context, name: String): Pair<Uri, String>? {
         if (Build.VERSION.SDK_INT >= 29) runCatching {
-            val folder = "${Environment.DIRECTORY_DOWNLOADS}/Rawline"
+            val folder = "${Environment.DIRECTORY_DOWNLOADS}/HappMimic"
             val values = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, name)
                 put(MediaStore.MediaColumns.MIME_TYPE, mime)

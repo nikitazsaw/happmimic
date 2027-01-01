@@ -221,7 +221,7 @@
     <string name="apply">Apply</string>
     <string name="need_reload">Reload proxy service to apply changes</string>
     <string name="license">License</string>
-    <string name="about_based_on">Based on ThroneForAndroid</string>
+    <string name="about_based_on">HappMimic</string>
     <string name="lines">%d lines</string>
     <string name="night_mode">Night mode</string>
     <string name="language">Language</string>
@@ -807,7 +807,7 @@
     <string name="route_import_clipboard_profile">Import routing profile \"%s\" from the clipboard?</string>
     <string name="route_import_clipboard_rules">Import a routing rule list from the clipboard?</string>
     <string name="route_import_paste_title">Import routing profile</string>
-    <string name="route_import_paste_hint">Paste a HappMimic or Throne route link, a profile file address (https://…), a remoteRoute link, a base64 blob, or a JSON rule array</string>
+    <string name="route_import_paste_hint">Paste a HappMimic or HappMimic route link, a profile file address (https://…), a remoteRoute link, a base64 blob, or a JSON rule array</string>
     <string name="route_import_invalid_title">Invalid input</string>
     <string name="route_import_invalid">Could not import this routing profile:\n%s</string>
     <string name="route_import_warnings_title">Imported with warnings</string>
@@ -854,7 +854,7 @@
     <string name="route_profile_default_outbound">Default outbound</string>
     <string name="route_profile_remote_source">Remote source</string>
     <string name="route_profile_url">URL</string>
-    <string name="route_profile_url_hint">https://… (rawline://route link, base64, or JSON)</string>
+    <string name="route_profile_url_hint">https://… (HappMimic route link, base64, or JSON)</string>
     <string name="route_profile_auto_update">Auto update</string>
     <string name="route_profile_auto_update_sum">Re-fetch this profile from the URL when remote profiles auto-update. Your local edits are overwritten on each update.</string>
     <string name="route_profile_fetch">Fetch now</string>
@@ -2912,13 +2912,13 @@
     <string name="route_tester_steps">Matched rules</string>
     <string name="route_tester_rule">Rule %1$d</string>
     <string name="route_tester_rule_named">“%1$s”</string>
-    <string name="route_tester_xray_bridge">Xray bridge (Throne)</string>
-    <string name="route_tester_sniff">Sniff (Throne)</string>
-    <string name="route_tester_resolve">Domain resolve (Throne)</string>
-    <string name="route_tester_dns_hijack">DNS hijack (Throne)</string>
-    <string name="route_tester_dns_in_guard">DNS inbound guard (Throne)</string>
+    <string name="route_tester_xray_bridge">Xray bridge (HappMimic)</string>
+    <string name="route_tester_sniff">Sniff (HappMimic)</string>
+    <string name="route_tester_resolve">Domain resolve (HappMimic)</string>
+    <string name="route_tester_dns_hijack">DNS hijack (HappMimic)</string>
+    <string name="route_tester_dns_in_guard">DNS inbound guard (HappMimic)</string>
     <string name="route_tester_adblock" translatable="false">AdBlock</string>
-    <string name="route_tester_block_final">Block the rest (Throne)</string>
+    <string name="route_tester_block_final">Block the rest (HappMimic)</string>
     <string name="route_tester_action_route_to">Route to %1$s</string>
     <string name="route_tester_action_bypass_to">Bypass to %1$s</string>
     <string name="route_tester_action_route_options">Route options</string>

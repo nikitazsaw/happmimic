@@ -105,7 +105,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                         .addItem(
                             MaterialAboutActionItem.Builder()
                                 .icon(R.drawable.ic_baseline_layers_24)
-                                .text(getString(R.string.version_x, "RawlineCore"))
+                                .text(getString(R.string.version_x, "HappMimic Core"))
                                 .subText(shortRef(BuildConfig.THRONE_CORE_REF))
                                 .setOnClickAction(::copyCoreRef)
                                 .setOnLongClickAction(::copyCoreRef)
@@ -121,7 +121,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                                 .text(R.string.github)
                                 .setOnClickAction {
                                     requireContext().launchCustomTab(
-                                        "https://github.com/ttrroyy/RawlineMobile"
+                                        "https://github.com/nikitazsaw/happmimic"
 
                                     )
                                 }

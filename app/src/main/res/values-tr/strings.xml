@@ -580,7 +580,7 @@
     <string name="edit_as_json">JSON olarak düzenle</string>
     <string name="raw_json_invalid">JSON bu tür için geçerli bir profil değil</string>
     <string name="project_website">Proje web sitesi</string>
-    <string name="support_throne">Throne\'u destekle</string>
+    <string name="support_throne">HappMimic\'u destekle</string>
     <string name="tri_state_default">Varsayılanı koru</string>
     <string name="tri_state_on">Açık</string>
     <string name="tri_state_off">Kapalı</string>
@@ -1878,7 +1878,7 @@
     <string name="diagnostics_contention">Kilit çekişmesi</string>
     <string name="diagnostics_contention_sum">Goroutine\'lerin kilitlerde ve kanallarda nerede beklediğini kaydeder.</string>
     <string name="diagnostics_trace">Yürütme izi (daha büyük dosya)</string>
-    <string name="diagnostics_include_logs">Throne günlüklerini dahil et</string>
+    <string name="diagnostics_include_logs">HappMimic günlüklerini dahil et</string>
     <string name="diagnostics_include_logs_sum">Günlükler ziyaret edilen alan adlarını ve sunucu adreslerini içerir.</string>
     <string name="diagnostics_start">Başlat</string>
     <string name="diagnostics_save">Kaydet…</string>
@@ -2037,8 +2037,8 @@
         <item quantity="other">%1$d kullanıcıdan yalnızca ilki içe aktarıldı.</item>
     </plurals>
     <string name="validation_import_xray_unstorable">Bir VLESS profili bu ayarı saklayamaz, bu yüzden yok sayıldı. Böyle bir giden bağlantı, içinde düzeltilmesi gereken başka bir şey yoksa yazıldığı gibi korunur.</string>
-    <string name="validation_import_xray_rename_protects">Bu anahtarı \"%1$s\" olarak yeniden adlandırın: Throne yalnızca bu yazımı okur ve değerin atılması bağlantının güvenliğini zayıflatırdı.</string>
-    <string name="validation_import_xray_rename">Bu anahtarı \"%1$s\" olarak yeniden adlandırın: Throne yalnızca bu yazımı okur, bu yüzden değeri yok sayıldı.</string>
+    <string name="validation_import_xray_rename_protects">Bu anahtarı \"%1$s\" olarak yeniden adlandırın: HappMimic yalnızca bu yazımı okur ve değerin atılması bağlantının güvenliğini zayıflatırdı.</string>
+    <string name="validation_import_xray_rename">Bu anahtarı \"%1$s\" olarak yeniden adlandırın: HappMimic yalnızca bu yazımı okur, bu yüzden değeri yok sayıldı.</string>
     <string name="validation_import_xray_verbatim">Bir VLESS profilinin atacağı %1$s korunsun diye özel bir Xray giden bağlantısı olarak içe aktarıldı.</string>
     <string name="validation_import_json_syntax">Geçerli JSON değil: %1$s, satır %2$s, sütun %3$s.</string>
     <string name="validation_import_unparsed">Ayrıştırılamadı.</string>
@@ -2133,7 +2133,7 @@
     <string name="validation_xray_extra_invalid">extra değeri geçerli bir JSON nesnesi değil, bu yüzden yok sayıldı.</string>
     <string name="validation_xray_finalmask_json">finalmask değeri geçerli JSON değil (%1$s), bu yüzden yok sayıldı.</string>
     <string name="validation_xray_finalmask_object">finalmask değeri bir JSON nesnesi olmalıdır, bu yüzden yok sayıldı.</string>
-    <string name="validation_xray_network">Throne, \"%1$s\" Xray taşımasını desteklemez. raw, xhttp, ws, httpupgrade, grpc, kcp veya xdrive kullanın.</string>
+    <string name="validation_xray_network">HappMimic, \"%1$s\" Xray taşımasını desteklemez. raw, xhttp, ws, httpupgrade, grpc, kcp veya xdrive kullanın.</string>
     <string name="validation_xray_security">Xray, \"%1$s\" güvenliğini desteklemez. none, tls veya reality kullanın.</string>
     <string name="validation_xray_reality_network">REALITY yalnızca raw, xhttp veya grpc taşıması ile çalışır.</string>
     <string name="validation_xray_reality_hellogolang">REALITY, hellogolang parmak izini kullanamaz; başka bir tane seçin.</string>
@@ -2249,7 +2249,7 @@
     <string name="validation_wg_signature_unknown">Bilinmeyen etiket &lt;%1$s&gt;. &lt;b 0x...&gt;, &lt;r N&gt;, &lt;rc N&gt;, &lt;rd N&gt;, &lt;dz N&gt;, &lt;t&gt;, &lt;d&gt; veya &lt;ds&gt; kullanın.</string>
     <string name="validation_wg_unknown_setting">Bilinmeyen ayar, yok sayıldı.</string>
     <string name="validation_wg_peer_sections">%1$s [Peer] bölümünden yalnızca sonuncusu kullanılır.</string>
-    <string name="validation_wg_allowed_ips_ignored">Yok sayıldı; Throne bu profilin tüm trafiğini tünelden geçirir.</string>
+    <string name="validation_wg_allowed_ips_ignored">Yok sayıldı; HappMimic bu profilin tüm trafiğini tünelden geçirir.</string>
     <string name="validation_wg_no_endpoint">[Peer] bölümünde vpn.example.com:51820 gibi bir Endpoint yok.</string>
     <string name="validation_wg_peers">%1$s eşten yalnızca ilki kullanılır.</string>
     <string name="validation_wg_address_required">En az bir yerel adres gerekir, örneğin 10.0.0.2/32.</string>
@@ -2283,7 +2283,7 @@
     <string name="validation_oc_reported_os_unknown">Bilinmeyen bildirilen OS, yok sayıldı: %1$s</string>
     <string name="validation_oc_token_mode_unsupported">Desteklenmeyen token modu, yok sayıldı: %1$s</string>
     <string name="validation_oc_form_entry_format">--form-entry=FORM:OPTION=VALUE bekleniyordu, yok sayıldı: %1$s</string>
-    <string name="validation_oc_proxy_ignored">Bir vekil sunucuyu bunun yerine Throne\'un zinciri üzerinden yapılandırın, yok sayıldı: %1$s</string>
+    <string name="validation_oc_proxy_ignored">Bir vekil sunucuyu bunun yerine HappMimic\'un zinciri üzerinden yapılandırın, yok sayıldı: %1$s</string>
     <string name="validation_oc_option_unknown">Bilinmeyen OpenConnect seçeneği, yok sayıldı: %1$s</string>
     <string name="validation_oc_dpd_raised">%1$s %2$s, uç noktanın kullandığı en kısa aralık olan 2s\'ye yükseltildi.</string>
     <string name="validation_oc_anyconnect_dtd">DTD içeren bir AnyConnect profili kabul edilmez.</string>
@@ -2372,10 +2372,10 @@
     <string name="validation_custom_xray_reverse">Ters vekil sunucu içe aktarılan yapılandırmadan kaldırıldı: sunucunun bu cihaza ve ağına erişmesine izin verirdi.</string>
     <string name="validation_custom_inbound_removed">Bu gelen bağlantı içe aktarılan yapılandırmadan kaldırıldı: başka cihazların bu cihaz üzerinden bağlanmasına izin verebilirdi. Yalnızca tun gelenleri ve 127.0.0.1 veya ::1 üzerinde dinleyen yerel vekil sunucular korunur.</string>
     <string name="validation_custom_clash_api">Clash API içe aktarılan yapılandırmadan kaldırıldı: bu cihazdaki web sayfaları ve programlar çekirdeği denetlemek için kullanabilirdi ve external_ui ayarı dosya indirir.</string>
-    <string name="validation_custom_v2ray_api">V2Ray API içe aktarılan yapılandırmadan kaldırıldı: Throne\'un çekirdeği onsuz derlenmiştir ve başlamazdı; ayrıca bu cihazda bir istatistik portu açardı.</string>
-    <string name="validation_custom_xray_inbounds">Gelen bağlantılar içe aktarılan yapılandırmadan kaldırıldı: Throne kendi yerel gelen bağlantısını ekler ve bunlar başka cihazların bu cihaz üzerinden bağlanmasına izin verebilirdi.</string>
-    <string name="validation_custom_xray_env">Ortam değişkenleri içe aktarılan yapılandırmadan kaldırıldı: Throne\'un çekirdeğine ve başlattığı programlara uygulanırlardı.</string>
-    <string name="validation_custom_xray_geodata">Geodata güncelleyicisi içe aktarılan yapılandırmadan kaldırıldı: göndericinin seçtiği adreslerden dosya indirir ve Throne\'un klasöründeki dosyaları değiştirirdi.</string>
+    <string name="validation_custom_v2ray_api">V2Ray API içe aktarılan yapılandırmadan kaldırıldı: HappMimic\'un çekirdeği onsuz derlenmiştir ve başlamazdı; ayrıca bu cihazda bir istatistik portu açardı.</string>
+    <string name="validation_custom_xray_inbounds">Gelen bağlantılar içe aktarılan yapılandırmadan kaldırıldı: HappMimic kendi yerel gelen bağlantısını ekler ve bunlar başka cihazların bu cihaz üzerinden bağlanmasına izin verebilirdi.</string>
+    <string name="validation_custom_xray_env">Ortam değişkenleri içe aktarılan yapılandırmadan kaldırıldı: HappMimic\'un çekirdeğine ve başlattığı programlara uygulanırlardı.</string>
+    <string name="validation_custom_xray_geodata">Geodata güncelleyicisi içe aktarılan yapılandırmadan kaldırıldı: göndericinin seçtiği adreslerden dosya indirir ve HappMimic\'un klasöründeki dosyaları değiştirirdi.</string>
     <string name="validation_custom_xray_webhook">Webhook bu yönlendirme kuralından kaldırıldı: eşleşen her bağlantının ayrıntılarını göndericinin seçtiği bir adrese gönderirdi.</string>
     <string name="validation_autoselector_countries">Virgülle ayrılmış iki harfli ülke kodları kullanın, örneğin DE,NL,FR.</string>
     <string name="validation_autoselector_build_limit">Sıralanandan (%1$s) fazla profil çalıştırılamaz.</string>

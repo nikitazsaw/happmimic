@@ -148,7 +148,7 @@ object DeployEngine {
             override fun add(hostkey: HostKey?,userinfo: UserInfo?) {}
             override fun remove(host: String?,type: String?) {}
             override fun remove(host: String?,type: String?,key: ByteArray?) {}
-            override fun getKnownHostsRepositoryID() = "Rawline encrypted servers"
+            override fun getKnownHostsRepositoryID() = "HappMimic encrypted servers"
             override fun getHostKey(): Array<HostKey> = emptyArray()
             override fun getHostKey(host: String?,type: String?): Array<HostKey> = emptyArray()
         }
@@ -283,7 +283,7 @@ object DeployEngine {
         update(4,"Проверяю владельца установки...")
         val ownership = ops.ownership().let { found ->
             if(found != DeploymentOwnership.UnknownExisting || !ops.hasUnmarkedRawlineData()) return@let found
-            require(ask("Данные WDTT Plus без службы","На VPS остались данные WDTT Plus (клиенты, ключи WireGuard) без службы и сервера: так их оставляло удаление в qThrone 1.8.1 и раньше. " +
+            require(ask("Данные WDTT Plus без службы","На VPS остались данные WDTT Plus (клиенты, ключи WireGuard) без службы и сервера: так их оставляло удаление в старых версиях. " +
                 "Если это ваш сервер, данные будут отмечены как сохранённые и подхвачены установкой.","Сохранить данные и установить") == 0) { "Установка отменена: данные на VPS не подтверждены" }
             ops.adoptUnmarkedRawlineData()
             ops.ownership()

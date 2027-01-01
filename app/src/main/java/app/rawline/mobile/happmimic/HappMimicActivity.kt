@@ -22,6 +22,7 @@ import android.widget.Space
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -97,6 +98,20 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
             v.setPadding(0, bars.top, 0, bars.bottom)
             insets
         }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (subScreen != null) {
+                    subScreen = null
+                    refresh()
+                } else if (tab != "home") {
+                    tab = "home"
+                    refresh()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
         connection.connect(this, this)
         refresh()
         loadSummary()
@@ -172,6 +187,7 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
 
     private fun openLegacy(screen: String? = null) {
         val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        intent.putExtra(MainActivity.EXTRA_RETURN_TO_HAPP, true)
         if (screen != null) intent.putExtra(MainActivity.EXTRA_OPEN_SCREEN, screen)
         startActivity(intent)
     }
@@ -287,7 +303,7 @@ class HappMimicActivity : AppCompatActivity(), SagerConnection.Callback {
         val brand = HappTheme.text(this, "HappMimic", if (compact()) 20f else 23f, p.text, true)
         top.addView(brand, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         top.addView(topIcon("＋") { showAddMenu() })
-        top.addView(topIcon("⚙") { openLegacy("settings") })
+        top.addView(topIcon("⚙") { tab = "more"; subScreen = "settings"; refresh() })
         column.addView(top)
 
         val stateText = when (serviceState) {

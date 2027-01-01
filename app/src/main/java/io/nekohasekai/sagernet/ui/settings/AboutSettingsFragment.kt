@@ -31,10 +31,7 @@ class AboutSettingsFragment : SettingsScreenFragment(R.xml.settings_about) {
             }
         }
         pref<Preference>("aboutSource").setOnPreferenceClickListener {
-            requireContext().launchCustomTab("https://github.com/ttrroyy/RawlineMobile"); true
-        }
-        pref<Preference>("aboutBase").setOnPreferenceClickListener {
-            requireContext().launchCustomTab("https://github.com/throneproj/ThroneForAndroid"); true
+            requireContext().launchCustomTab("https://github.com/nikitazsaw/happmimic"); true
         }
         pref<Preference>("aboutLicense").setOnPreferenceClickListener {
             val context = requireContext()

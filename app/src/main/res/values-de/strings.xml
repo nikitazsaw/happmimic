@@ -573,7 +573,7 @@
     <string name="edit_as_json">Als JSON bearbeiten</string>
     <string name="raw_json_invalid">Das JSON ist kein gültiges Profil dieses Typs</string>
     <string name="project_website">Projekt-Website</string>
-    <string name="support_throne">Throne unterstützen</string>
+    <string name="support_throne">HappMimic unterstützen</string>
     <string name="tri_state_default">Standard beibehalten</string>
     <string name="tri_state_on">An</string>
     <string name="tri_state_off">Aus</string>
@@ -1872,7 +1872,7 @@
     <string name="diagnostics_contention">Sperrenkonflikte</string>
     <string name="diagnostics_contention_sum">Erfasst, wo Goroutinen auf Sperren und Kanäle warten.</string>
     <string name="diagnostics_trace">Ausführungs-Trace (größere Datei)</string>
-    <string name="diagnostics_include_logs">Throne-Protokolle einschließen</string>
+    <string name="diagnostics_include_logs">HappMimic-Protokolle einschließen</string>
     <string name="diagnostics_include_logs_sum">Protokolle enthalten besuchte Domains und Serveradressen.</string>
     <string name="diagnostics_start">Starten</string>
     <string name="diagnostics_save">Speichern…</string>
@@ -2031,8 +2031,8 @@
         <item quantity="other">Nur der erste Benutzer von %1$d wurde importiert.</item>
     </plurals>
     <string name="validation_import_xray_unstorable">Ein VLESS-Profil kann diese Einstellung nicht speichern, daher wurde sie ignoriert. Ein solches Outbound bleibt nur dann unverändert erhalten, wenn sonst nichts darin korrigiert werden muss.</string>
-    <string name="validation_import_xray_rename_protects">Benenne diesen Schlüssel in \"%1$s\" um: Throne liest nur diese Schreibweise, und das Verwerfen seines Werts würde die Sicherheit der Verbindung schwächen.</string>
-    <string name="validation_import_xray_rename">Benenne diesen Schlüssel in \"%1$s\" um: Throne liest nur diese Schreibweise, daher wurde sein Wert ignoriert.</string>
+    <string name="validation_import_xray_rename_protects">Benenne diesen Schlüssel in \"%1$s\" um: HappMimic liest nur diese Schreibweise, und das Verwerfen seines Werts würde die Sicherheit der Verbindung schwächen.</string>
+    <string name="validation_import_xray_rename">Benenne diesen Schlüssel in \"%1$s\" um: HappMimic liest nur diese Schreibweise, daher wurde sein Wert ignoriert.</string>
     <string name="validation_import_xray_verbatim">Als benutzerdefiniertes Xray-Outbound importiert, um %1$s zu behalten, was ein VLESS-Profil verwerfen würde.</string>
     <string name="validation_import_json_syntax">Kein gültiges JSON: %1$s in Zeile %2$s, Spalte %3$s.</string>
     <string name="validation_import_unparsed">Konnte nicht geparst werden.</string>
@@ -2127,7 +2127,7 @@
     <string name="validation_xray_extra_invalid">Der extra-Wert ist kein gültiges JSON-Objekt, daher wurde er ignoriert.</string>
     <string name="validation_xray_finalmask_json">Der finalmask-Wert ist kein gültiges JSON (%1$s), daher wurde er ignoriert.</string>
     <string name="validation_xray_finalmask_object">Der finalmask-Wert muss ein JSON-Objekt sein, daher wurde er ignoriert.</string>
-    <string name="validation_xray_network">Throne unterstützt den Xray-Transport \"%1$s\" nicht. Verwende raw, xhttp, ws, httpupgrade, grpc, kcp oder xdrive.</string>
+    <string name="validation_xray_network">HappMimic unterstützt den Xray-Transport \"%1$s\" nicht. Verwende raw, xhttp, ws, httpupgrade, grpc, kcp oder xdrive.</string>
     <string name="validation_xray_security">Xray unterstützt die Sicherheit \"%1$s\" nicht. Verwende none, tls oder reality.</string>
     <string name="validation_xray_reality_network">REALITY funktioniert nur mit dem Transport raw, xhttp oder grpc.</string>
     <string name="validation_xray_reality_hellogolang">REALITY kann den Fingerabdruck hellogolang nicht verwenden; wähle einen anderen.</string>
@@ -2243,7 +2243,7 @@
     <string name="validation_wg_signature_unknown">Unbekanntes Tag &lt;%1$s&gt;. Verwende &lt;b 0x...&gt;, &lt;r N&gt;, &lt;rc N&gt;, &lt;rd N&gt;, &lt;dz N&gt;, &lt;t&gt;, &lt;d&gt; oder &lt;ds&gt;.</string>
     <string name="validation_wg_unknown_setting">Unbekannte Einstellung, ignoriert.</string>
     <string name="validation_wg_peer_sections">Nur der letzte der %1$s [Peer]-Abschnitte wird verwendet.</string>
-    <string name="validation_wg_allowed_ips_ignored">Ignoriert; Throne sendet den gesamten Datenverkehr dieses Profils durch den Tunnel.</string>
+    <string name="validation_wg_allowed_ips_ignored">Ignoriert; HappMimic sendet den gesamten Datenverkehr dieses Profils durch den Tunnel.</string>
     <string name="validation_wg_no_endpoint">Der Abschnitt [Peer] enthält keinen Endpoint wie vpn.example.com:51820.</string>
     <string name="validation_wg_peers">Nur der erste der %1$s Peers wird verwendet.</string>
     <string name="validation_wg_address_required">Mindestens eine lokale Adresse ist erforderlich, z. B. 10.0.0.2/32.</string>
@@ -2277,7 +2277,7 @@
     <string name="validation_oc_reported_os_unknown">Unbekanntes gemeldetes Betriebssystem, ignoriert: %1$s</string>
     <string name="validation_oc_token_mode_unsupported">Nicht unterstützter Token-Modus, ignoriert: %1$s</string>
     <string name="validation_oc_form_entry_format">Erwartet wurde --form-entry=FORM:OPTION=VALUE, ignoriert: %1$s</string>
-    <string name="validation_oc_proxy_ignored">Konfiguriere einen Proxy stattdessen über die Kette von Throne, ignoriert: %1$s</string>
+    <string name="validation_oc_proxy_ignored">Konfiguriere einen Proxy stattdessen über die Kette von HappMimic, ignoriert: %1$s</string>
     <string name="validation_oc_option_unknown">Unbekannte OpenConnect-Option, ignoriert: %1$s</string>
     <string name="validation_oc_dpd_raised">%1$s %2$s wurde auf 2s erhöht, das kürzeste vom Endpunkt verwendete Intervall.</string>
     <string name="validation_oc_anyconnect_dtd">Ein AnyConnect-Profil mit einer DTD wird nicht akzeptiert.</string>
@@ -2366,10 +2366,10 @@
     <string name="validation_custom_xray_reverse">Der Reverse-Proxy wurde aus der importierten Konfiguration entfernt: Er würde dem Server den Zugriff auf dieses Gerät und sein Netzwerk erlauben.</string>
     <string name="validation_custom_inbound_removed">Dieses Inbound wurde aus der importierten Konfiguration entfernt: Es könnte anderen Geräten erlauben, sich über dieses Gerät zu verbinden. Nur tun-Inbounds und lokale Proxys, die auf 127.0.0.1 oder ::1 lauschen, bleiben erhalten.</string>
     <string name="validation_custom_clash_api">Die Clash API wurde aus der importierten Konfiguration entfernt: Webseiten und Programme auf diesem Gerät könnten damit den Kern steuern, und ihre Einstellung external_ui lädt Dateien herunter.</string>
-    <string name="validation_custom_v2ray_api">Die V2Ray API wurde aus der importierten Konfiguration entfernt: Der Kern von Throne wird ohne sie gebaut und würde nicht starten, und sie würde auf diesem Gerät einen Statistik-Port öffnen.</string>
-    <string name="validation_custom_xray_inbounds">Die Inbounds wurden aus der importierten Konfiguration entfernt: Throne fügt sein eigenes lokales Inbound hinzu, und diese könnten anderen Geräten erlauben, sich über dieses Gerät zu verbinden.</string>
-    <string name="validation_custom_xray_env">Die Umgebungsvariablen wurden aus der importierten Konfiguration entfernt: Sie würden für den Kern von Throne und die von ihm gestarteten Programme gelten.</string>
-    <string name="validation_custom_xray_geodata">Der Geodaten-Updater wurde aus der importierten Konfiguration entfernt: Er würde Dateien von vom Absender gewählten Adressen herunterladen und Dateien im Ordner von Throne ersetzen.</string>
+    <string name="validation_custom_v2ray_api">Die V2Ray API wurde aus der importierten Konfiguration entfernt: Der Kern von HappMimic wird ohne sie gebaut und würde nicht starten, und sie würde auf diesem Gerät einen Statistik-Port öffnen.</string>
+    <string name="validation_custom_xray_inbounds">Die Inbounds wurden aus der importierten Konfiguration entfernt: HappMimic fügt sein eigenes lokales Inbound hinzu, und diese könnten anderen Geräten erlauben, sich über dieses Gerät zu verbinden.</string>
+    <string name="validation_custom_xray_env">Die Umgebungsvariablen wurden aus der importierten Konfiguration entfernt: Sie würden für den Kern von HappMimic und die von ihm gestarteten Programme gelten.</string>
+    <string name="validation_custom_xray_geodata">Der Geodaten-Updater wurde aus der importierten Konfiguration entfernt: Er würde Dateien von vom Absender gewählten Adressen herunterladen und Dateien im Ordner von HappMimic ersetzen.</string>
     <string name="validation_custom_xray_webhook">Der Webhook wurde aus dieser Routing-Regel entfernt: Er würde die Details jeder passenden Verbindung an eine vom Absender gewählte Adresse senden.</string>
     <string name="validation_autoselector_countries">Verwende zweibuchstabige Ländercodes, durch Kommas getrennt, z. B. DE,NL,FR.</string>
     <string name="validation_autoselector_build_limit">Es können nicht mehr Profile laufen, als eingestuft sind (%1$s).</string>

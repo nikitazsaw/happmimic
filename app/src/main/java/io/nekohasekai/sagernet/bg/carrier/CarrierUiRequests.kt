@@ -58,7 +58,7 @@ internal object CarrierUiRequests {
             val click=android.app.PendingIntent.getActivity(app,notificationId,intent,
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
             manager.notify(notificationId,NotificationCompat.Builder(app,channel).setSmallIcon(R.drawable.ic_mobile_vk)
-                .setContentTitle("Rawline · VK").setContentText("Откройте приложение для подтверждения подключения")
+                .setContentTitle("HappMimic · VK").setContentText("Откройте приложение для подтверждения подключения")
                 .setContentIntent(click).setAutoCancel(true).build())
         }
         return true

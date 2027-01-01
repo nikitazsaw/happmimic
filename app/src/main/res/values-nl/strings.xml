@@ -573,7 +573,7 @@
     <string name="edit_as_json">Bewerken als JSON</string>
     <string name="raw_json_invalid">De JSON is geen geldig profiel van dit type</string>
     <string name="project_website">Projectwebsite</string>
-    <string name="support_throne">Throne steunen</string>
+    <string name="support_throne">HappMimic steunen</string>
     <string name="tri_state_default">Standaard behouden</string>
     <string name="tri_state_on">Aan</string>
     <string name="tri_state_off">Uit</string>
@@ -1872,7 +1872,7 @@
     <string name="diagnostics_contention">Lock-contentie</string>
     <string name="diagnostics_contention_sum">Registreert waar goroutines op locks en channels wachten.</string>
     <string name="diagnostics_trace">Uitvoeringstrace (groter bestand)</string>
-    <string name="diagnostics_include_logs">Throne-logs meenemen</string>
+    <string name="diagnostics_include_logs">HappMimic-logs meenemen</string>
     <string name="diagnostics_include_logs_sum">Logs bevatten bezochte domeinen en serveradressen.</string>
     <string name="diagnostics_start">Starten</string>
     <string name="diagnostics_save">Opslaan…</string>
@@ -2031,8 +2031,8 @@
         <item quantity="other">Alleen de eerste van %1$d gebruikers is geïmporteerd.</item>
     </plurals>
     <string name="validation_import_xray_unstorable">Een VLESS-profiel kan deze instelling niet opslaan, dus ze is genegeerd. Zo\'n outbound blijft alleen zoals geschreven behouden als er verder niets in hoeft te worden hersteld.</string>
-    <string name="validation_import_xray_rename_protects">Hernoem deze sleutel naar \"%1$s\": Throne leest alleen die schrijfwijze, en het weglaten van de waarde zou de beveiliging van de verbinding verzwakken.</string>
-    <string name="validation_import_xray_rename">Hernoem deze sleutel naar \"%1$s\": Throne leest alleen die schrijfwijze, dus de waarde is genegeerd.</string>
+    <string name="validation_import_xray_rename_protects">Hernoem deze sleutel naar \"%1$s\": HappMimic leest alleen die schrijfwijze, en het weglaten van de waarde zou de beveiliging van de verbinding verzwakken.</string>
+    <string name="validation_import_xray_rename">Hernoem deze sleutel naar \"%1$s\": HappMimic leest alleen die schrijfwijze, dus de waarde is genegeerd.</string>
     <string name="validation_import_xray_verbatim">Geïmporteerd als aangepaste Xray-outbound om %1$s te behouden, wat een VLESS-profiel zou weglaten.</string>
     <string name="validation_import_json_syntax">Geen geldige JSON: %1$s op regel %2$s, kolom %3$s.</string>
     <string name="validation_import_unparsed">Kon niet worden verwerkt.</string>
@@ -2127,7 +2127,7 @@
     <string name="validation_xray_extra_invalid">De extra-waarde is geen geldig JSON-object, dus ze is genegeerd.</string>
     <string name="validation_xray_finalmask_json">De finalmask-waarde is geen geldige JSON (%1$s), dus ze is genegeerd.</string>
     <string name="validation_xray_finalmask_object">De finalmask-waarde moet een JSON-object zijn, dus ze is genegeerd.</string>
-    <string name="validation_xray_network">Throne ondersteunt het Xray-transport \"%1$s\" niet. Gebruik raw, xhttp, ws, httpupgrade, grpc, kcp of xdrive.</string>
+    <string name="validation_xray_network">HappMimic ondersteunt het Xray-transport \"%1$s\" niet. Gebruik raw, xhttp, ws, httpupgrade, grpc, kcp of xdrive.</string>
     <string name="validation_xray_security">Xray ondersteunt de beveiliging \"%1$s\" niet. Gebruik none, tls of reality.</string>
     <string name="validation_xray_reality_network">REALITY werkt alleen met het transport raw, xhttp of grpc.</string>
     <string name="validation_xray_reality_hellogolang">REALITY kan de vingerafdruk hellogolang niet gebruiken; kies een andere.</string>
@@ -2243,7 +2243,7 @@
     <string name="validation_wg_signature_unknown">Onbekende tag &lt;%1$s&gt;. Gebruik &lt;b 0x...&gt;, &lt;r N&gt;, &lt;rc N&gt;, &lt;rd N&gt;, &lt;dz N&gt;, &lt;t&gt;, &lt;d&gt; of &lt;ds&gt;.</string>
     <string name="validation_wg_unknown_setting">Onbekende instelling, genegeerd.</string>
     <string name="validation_wg_peer_sections">Alleen de laatste van de %1$s [Peer]-secties wordt gebruikt.</string>
-    <string name="validation_wg_allowed_ips_ignored">Genegeerd; Throne stuurt al het verkeer van dit profiel door de tunnel.</string>
+    <string name="validation_wg_allowed_ips_ignored">Genegeerd; HappMimic stuurt al het verkeer van dit profiel door de tunnel.</string>
     <string name="validation_wg_no_endpoint">De sectie [Peer] heeft geen Endpoint zoals vpn.example.com:51820.</string>
     <string name="validation_wg_peers">Alleen de eerste van de %1$s peers wordt gebruikt.</string>
     <string name="validation_wg_address_required">Minimaal één lokaal adres is vereist, bijvoorbeeld 10.0.0.2/32.</string>
@@ -2277,7 +2277,7 @@
     <string name="validation_oc_reported_os_unknown">Onbekend gemeld besturingssysteem, genegeerd: %1$s</string>
     <string name="validation_oc_token_mode_unsupported">Niet-ondersteunde tokenmodus, genegeerd: %1$s</string>
     <string name="validation_oc_form_entry_format">--form-entry=FORM:OPTION=VALUE verwacht, genegeerd: %1$s</string>
-    <string name="validation_oc_proxy_ignored">Configureer een proxy in plaats daarvan via de keten van Throne, genegeerd: %1$s</string>
+    <string name="validation_oc_proxy_ignored">Configureer een proxy in plaats daarvan via de keten van HappMimic, genegeerd: %1$s</string>
     <string name="validation_oc_option_unknown">Onbekende OpenConnect-optie, genegeerd: %1$s</string>
     <string name="validation_oc_dpd_raised">%1$s %2$s verhoogd naar 2s, het kortste interval dat het endpoint gebruikt.</string>
     <string name="validation_oc_anyconnect_dtd">Een AnyConnect-profiel met een DTD wordt niet geaccepteerd.</string>
@@ -2366,10 +2366,10 @@
     <string name="validation_custom_xray_reverse">De reverse proxy is uit de geïmporteerde configuratie verwijderd: de server zou hiermee dit apparaat en zijn netwerk kunnen bereiken.</string>
     <string name="validation_custom_inbound_removed">Deze inbound is uit de geïmporteerde configuratie verwijderd: andere apparaten zouden er via dit apparaat mee kunnen verbinden. Alleen tun-inbounds en lokale proxy\'s die op 127.0.0.1 of ::1 luisteren blijven behouden.</string>
     <string name="validation_custom_clash_api">De Clash API is uit de geïmporteerde configuratie verwijderd: webpagina\'s en programma\'s op dit apparaat zouden hiermee de core kunnen aansturen, en de instelling external_ui downloadt bestanden.</string>
-    <string name="validation_custom_v2ray_api">De V2Ray API is uit de geïmporteerde configuratie verwijderd: de core van Throne is zonder deze API gebouwd en zou niet starten, en ze zou een statistiekenpoort op dit apparaat openen.</string>
-    <string name="validation_custom_xray_inbounds">De inbounds zijn uit de geïmporteerde configuratie verwijderd: Throne voegt zijn eigen lokale inbound toe, en deze zouden andere apparaten via dit apparaat kunnen laten verbinden.</string>
-    <string name="validation_custom_xray_env">De omgevingsvariabelen zijn uit de geïmporteerde configuratie verwijderd: ze zouden gelden voor de core van Throne en de programma\'s die deze start.</string>
-    <string name="validation_custom_xray_geodata">De geodata-updater is uit de geïmporteerde configuratie verwijderd: hij zou bestanden downloaden van adressen die de afzender koos en bestanden in de map van Throne vervangen.</string>
+    <string name="validation_custom_v2ray_api">De V2Ray API is uit de geïmporteerde configuratie verwijderd: de core van HappMimic is zonder deze API gebouwd en zou niet starten, en ze zou een statistiekenpoort op dit apparaat openen.</string>
+    <string name="validation_custom_xray_inbounds">De inbounds zijn uit de geïmporteerde configuratie verwijderd: HappMimic voegt zijn eigen lokale inbound toe, en deze zouden andere apparaten via dit apparaat kunnen laten verbinden.</string>
+    <string name="validation_custom_xray_env">De omgevingsvariabelen zijn uit de geïmporteerde configuratie verwijderd: ze zouden gelden voor de core van HappMimic en de programma\'s die deze start.</string>
+    <string name="validation_custom_xray_geodata">De geodata-updater is uit de geïmporteerde configuratie verwijderd: hij zou bestanden downloaden van adressen die de afzender koos en bestanden in de map van HappMimic vervangen.</string>
     <string name="validation_custom_xray_webhook">De webhook is uit deze routeringsregel verwijderd: hij zou de details van elke overeenkomende verbinding naar een adres sturen dat de afzender koos.</string>
     <string name="validation_autoselector_countries">Gebruik landcodes van twee letters, gescheiden door komma\'s, bijvoorbeeld DE,NL,FR.</string>
     <string name="validation_autoselector_build_limit">Kan niet meer profielen laten draaien dan er gerangschikt zijn (%1$s).</string>
