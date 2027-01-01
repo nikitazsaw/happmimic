@@ -132,7 +132,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                                 .text(R.string.project_website)
                                 .setOnClickAction {
                                     requireContext().launchCustomTab(
-                                        "https://throneproj.github.io"
+                                        "https://github.com/nikitazsaw/happmimic"
                                     )
                                 }
                                 .build())

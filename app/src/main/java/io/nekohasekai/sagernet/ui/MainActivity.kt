@@ -569,7 +569,7 @@ class MainActivity : ThemedActivity(),
             R.id.nav_logcat -> displayFragment(LogcatFragment())
             R.id.nav_live_graphs -> displayFragment(LiveGraphsFragment())
             R.id.nav_faq -> {
-                launchCustomTab("https://throneproj.github.io")
+                launchCustomTab("https://github.com/nikitazsaw/happmimic")
                 return false
             }
 
